@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Showlaser Sicherheitsrechner</title>
+<meta name="theme-color" content="#0c0c0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Laser Calc">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Showlaser%20Sicherheitsrechner%22,%22short_name%22:%22LaserCalc%22,%22display%22:%22standalone%22,%22background_color%22:%22%230c0c0c%22,%22theme_color%22:%22%230c0c0c%22,%22start_url%22:%22.%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%3E%3Crect%20width%3D'512'%20height%3D'512'%20rx%3D'80'%20fill%3D'%230c0c0c'%2F%3E%3Ccircle%20cx%3D'256'%20cy%3D'256'%20r%3D'55'%20fill%3D'none'%20stroke%3D'%234ade80'%20stroke-width%3D'20'%2F%3E%3Cline%20x1%3D'256'%20y1%3D'85'%20x2%3D'256'%20y2%3D'200'%20stroke%3D'%234ade80'%20stroke-width%3D'20'%20stroke-linecap%3D'round'%2F%3E%3Cline%20x1%3D'256'%20y1%3D'312'%20x2%3D'256'%20y2%3D'427'%20stroke%3D'%234ade80'%20stroke-width%3D'20'%20stroke-linecap%3D'round'%2F%3E%3Cline%20x1%3D'85'%20y1%3D'256'%20x2%3D'200'%20y2%3D'256'%20stroke%3D'%234ade80'%20stroke-width%3D'20'%20stroke-linecap%3D'round'%2F%3E%3Cline%20x1%3D'312'%20y1%3D'256'%20x2%3D'427'%20y2%3D'256'%20stroke%3D'%234ade80'%20stroke-width%3D'20'%20stroke-linecap%3D'round'%2F%3E%3C%2Fsvg%3E%22,%22sizes%22:%22512x512%22,%22type%22:%22image/svg+xml%22,%22purpose%22:%22any%20maskable%22}]}">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--s1:#111;--s2:#191919;--s3:#222;
+  --b1:#1e1e1e;--b2:#2a2a2a;--b3:#333;
+  --t1:#e4e4e4;--t2:#888;--t3:#555;
+  --green:#4ade80;--green2:#22c55e;
+  --amber:#f59e0b;--red:#ef4444;--blue:#60a5fa;
+  --sans:'Outfit',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --sw:220px; /* sidebar width */
+  --bh:56px;  /* bottom nav height mobile */
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100vh;display:flex;flex-direction:column}
+
+/* ── DISCLAIMER ── */
+#disc{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;padding:20px}
+.disc-inner{background:var(--s1);border:1px solid var(--b3);border-radius:10px;max-width:580px;width:100%;padding:28px}
+.disc-inner h2{font-size:.9rem;font-weight:600;color:var(--amber);margin-bottom:12px}
+.disc-inner p{font-size:.78rem;color:#999;line-height:1.7;margin-bottom:9px}
+.disc-inner p strong{color:var(--t1)}
+.disc-accept{margin-top:16px;width:100%;background:var(--green);color:#000;border:none;padding:11px;border-radius:5px;font-family:var(--sans);font-size:.86rem;font-weight:600;cursor:pointer}
+.disc-accept:hover{opacity:.85}
+
+/* ── LAYOUT ── */
+.shell{display:flex;flex:1;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sw);flex-shrink:0;
+  background:var(--s1);border-right:1px solid var(--b1);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;bottom:0;z-index:100;
+  overflow-y:auto;
+}
+.sidebar-brand{padding:20px 18px 14px;border-bottom:1px solid var(--b1)}
+.brand-row{display:flex;align-items:center;gap:9px}
+.brand-led{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green);flex-shrink:0}
+.brand-title{font-size:.88rem;font-weight:600;line-height:1.2}
+.brand-ver{font-size:.6rem;color:var(--t3);font-family:var(--mono);margin-top:2px}
+
+.nav-section{padding:14px 10px 6px;font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--t3)}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;margin:1px 6px;border-radius:6px;
+  cursor:pointer;transition:.12s;
+  font-size:.82rem;font-weight:500;color:var(--t2);
+  border:none;background:transparent;width:calc(100% - 12px);text-align:left;
+}
+.nav-item:hover{background:var(--s2);color:var(--t1)}
+.nav-item.active{background:rgba(74,222,128,.1);color:var(--green)}
+.nav-icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--green2);color:#000;font-size:.58rem;font-weight:700;padding:1px 6px;border-radius:10px;font-family:var(--mono)}
+
+.sidebar-footer{margin-top:auto;padding:12px;border-top:1px solid var(--b1)}
+.disc-btn-small{width:100%;background:transparent;border:1px solid var(--b2);color:var(--t3);font-family:var(--sans);font-size:.7rem;padding:7px;border-radius:5px;cursor:pointer}
+.disc-btn-small:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ── MAIN CONTENT ── */
+.main{margin-left:var(--sw);flex:1;min-width:0;display:flex;flex-direction:column}
+.page{display:none;padding:24px 28px 80px;max-width:900px;width:100%}
+.page.active{display:block}
+
+.page-hd{font-size:1.05rem;font-weight:600;margin-bottom:3px}
+.page-sub{font-size:.78rem;color:var(--t2);margin-bottom:22px;line-height:1.5;max-width:680px}
+
+/* ── CARDS ── */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:7px;overflow:hidden;margin-bottom:14px}
+.card-hd{padding:10px 15px;border-bottom:1px solid var(--b1);font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.card-body{padding:15px}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+
+/* ── FIELDS ── */
+.f{margin-bottom:11px}
+.f:last-child{margin-bottom:0}
+.f label{display:block;font-size:.65rem;font-weight:500;color:var(--t3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.f input,.f select{width:100%;background:var(--s2);border:1px solid var(--b2);color:var(--t1);padding:8px 10px;border-radius:5px;font-family:var(--mono);font-size:.84rem;-webkit-appearance:none;transition:.12s}
+.f input:focus,.f select:focus{outline:none;border-color:var(--green)}
+.f select option{background:#191919}
+.hint{font-size:.65rem;color:var(--t3);margin-top:3px;line-height:1.4}
+
+/* Source table */
+.src{width:100%;border-collapse:collapse}
+.src th{font-size:.63rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);padding:0 7px 7px;text-align:left}
+.src td{padding:3px 7px;vertical-align:middle}
+.src .fi{padding:6px 8px;font-size:.82rem}
+.chk{-webkit-appearance:none;width:15px;height:15px;border:1px solid var(--b2);border-radius:3px;background:var(--s2);cursor:pointer;position:relative;flex-shrink:0}
+.chk:checked{background:var(--green2);border-color:var(--green)}
+.chk:checked::after{content:'✓';position:absolute;top:-2px;left:1px;font-size:10px;color:#000;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%}
+
+/* Mode switch */
+.msw{display:flex;background:var(--s2);border:1px solid var(--b2);border-radius:5px;padding:3px;margin-bottom:13px;gap:2px}
+.msw button{flex:1;padding:7px;border:none;background:transparent;color:var(--t2);font-family:var(--sans);font-size:.76rem;font-weight:500;cursor:pointer;border-radius:3px;transition:.12s}
+.msw button.on{background:var(--s1);color:var(--t1);border:1px solid var(--b2)}
+
+/* Buttons */
+.btn-primary{background:var(--green);color:#000;border:none;width:100%;padding:11px;border-radius:5px;font-family:var(--sans);font-size:.86rem;font-weight:600;cursor:pointer;transition:opacity .12s;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-primary:hover{opacity:.85}
+.btn-sec{background:transparent;color:var(--t2);border:1px solid var(--b2);width:100%;padding:9px;border-radius:5px;font-family:var(--sans);font-size:.8rem;font-weight:500;cursor:pointer;transition:.12s;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-sec:hover{border-color:var(--t2);color:var(--t1)}
+.btn-icon{background:transparent;border:1px solid var(--b2);color:var(--t2);padding:6px 10px;border-radius:5px;font-size:.8rem;cursor:pointer;transition:.12s;font-family:var(--sans)}
+.btn-icon:hover{border-color:var(--t1);color:var(--t1)}
+
+/* Status bar */
+.sbar{padding:13px 16px;border-radius:6px;margin-bottom:12px;border:1px solid;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sbar.safe{background:rgba(74,222,128,.06);border-color:rgba(74,222,128,.2)}
+.sbar.danger{background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.25)}
+.sbar-lbl{font-size:.9rem;font-weight:600}
+.sbar-lbl.safe{color:var(--green)}
+.sbar-lbl.danger{color:var(--red)}
+.sbar-sub{font-size:.7rem;color:var(--t2);font-family:var(--mono);margin-top:2px}
+.sbar-actions{display:flex;gap:6px;flex-shrink:0}
+
+/* Rule cards */
+.rule-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.rc{background:var(--s1);border:1px solid var(--b1);border-radius:6px;padding:12px}
+.rc.binding{border-color:var(--green)}
+.rc-num{font-size:.58rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-bottom:3px}
+.rc-title{font-size:.72rem;font-weight:500;margin-bottom:7px;line-height:1.4}
+.rc-pct{font-family:var(--mono);font-size:1.25rem;font-weight:500;line-height:1}
+.rc-bar{height:3px;background:var(--s2);border-radius:2px;margin:6px 0}
+.rc-bar-fill{height:100%;border-radius:2px;transition:width .5s}
+.rc-detail{font-size:.64rem;font-family:var(--mono);color:var(--t2);margin-top:4px;line-height:1.6}
+.rc-badge{font-size:.56rem;text-transform:uppercase;letter-spacing:.06em;color:var(--green);font-weight:600;margin-top:3px}
+
+/* Stat cells */
+.stat-cell{padding:10px 12px;background:var(--s2);border-radius:5px;border:1px solid var(--b1)}
+.stat-lbl{font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);margin-bottom:3px;font-weight:500}
+.stat-val{font-family:var(--mono);font-size:.95rem;font-weight:500}
+
+/* Math log */
+.ml{background:var(--bg);border:1px solid var(--b1);border-radius:6px;padding:16px;font-family:var(--mono);font-size:.72rem;line-height:1.9;color:#888;overflow-x:auto}
+.ml-s{margin-bottom:15px}
+.ml-s:last-child{margin-bottom:0}
+.ml-h{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);font-family:var(--sans);font-weight:600;padding-bottom:5px;border-bottom:1px solid var(--b1);margin-bottom:7px}
+.ml-r{display:flex;gap:8px;flex-wrap:wrap}
+.ml-k{color:var(--t3);min-width:240px;flex-shrink:0}
+.ml-v{color:var(--t1);font-weight:500}
+.ml-f{color:var(--blue);font-size:.68rem;padding:3px 9px;background:rgba(96,165,250,.05);border-left:2px solid rgba(96,165,250,.2);margin:3px 0;border-radius:0 3px 3px 0}
+.ml-ok{color:var(--green);font-weight:600}
+.ml-bad{color:var(--red);font-weight:600}
+
+/* Zone rows */
+.zone-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--b1)}
+.zone-r:last-child{border-bottom:none}
+.zone-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.zone-lbl{font-size:.76rem;font-weight:500;flex:1}
+.zone-lbl small{display:block;font-size:.62rem;font-family:var(--mono);color:var(--t3)}
+.zone-range{font-family:var(--mono);font-size:.76rem;color:var(--t2);white-space:nowrap}
+.zone-st{font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600;white-space:nowrap}
+
+/* Info / warn box */
+.ibox{background:var(--bg);border:1px solid var(--b1);border-radius:5px;padding:9px 12px;font-size:.73rem;color:var(--t3);line-height:1.5;margin-top:7px}
+.ibox strong{color:var(--t1)}
+.wbox{background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2);border-radius:5px;padding:8px 12px;font-size:.74rem;color:#b07208;line-height:1.5}
+.bignum{font-family:var(--mono);font-size:1.6rem;font-weight:500}
+.bigunit{font-size:.7rem;color:var(--t3);font-family:var(--mono);margin-top:1px}
+.divider{height:1px;background:var(--b1);margin:13px 0}
+.hidden{display:none!important}
+
+/* ── SAVED CALCS ── */
+.save-item{background:var(--s1);border:1px solid var(--b1);border-radius:6px;padding:13px 14px;margin-bottom:9px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.12s}
+.save-item:hover{border-color:var(--b3)}
+.save-item-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.save-item-info{flex:1;min-width:0}
+.save-item-title{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save-item-sub{font-size:.68rem;color:var(--t3);margin-top:2px;font-family:var(--mono)}
+.save-item-pct{font-family:var(--mono);font-size:.85rem;font-weight:500;flex-shrink:0}
+.save-del{background:transparent;border:none;color:var(--t3);cursor:pointer;font-size:.9rem;padding:2px 5px;border-radius:3px;flex-shrink:0}
+.save-del:hover{color:var(--red)}
+.empty-state{text-align:center;padding:40px 20px;color:var(--t3)}
+.empty-state div:first-child{font-size:2rem;margin-bottom:10px}
+.empty-state p{font-size:.8rem;line-height:1.5}
+
+/* ── EXPORT MODAL ── */
+#export-modal{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px}
+.export-inner{background:var(--s1);border:1px solid var(--b2);border-radius:9px;width:100%;max-width:700px;max-height:90vh;display:flex;flex-direction:column}
+.export-head{padding:14px 18px;border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between}
+.export-head h3{font-size:.88rem;font-weight:600}
+.export-body{flex:1;overflow-y:auto;padding:16px}
+.export-text{background:var(--bg);border:1px solid var(--b1);border-radius:5px;padding:14px;font-family:var(--mono);font-size:.72rem;line-height:1.8;color:var(--t1);white-space:pre-wrap;overflow-x:auto;max-height:420px;overflow-y:auto}
+.export-foot{padding:12px 16px;border-top:1px solid var(--b1);display:flex;gap:8px;flex-wrap:wrap}
+
+/* ── STEP GUIDE ── */
+.step-row{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px}
+.step-num{min-width:26px;height:26px;background:var(--green);color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;flex-shrink:0}
+.step-title{font-size:.82rem;font-weight:600;margin-bottom:2px}
+.step-body{font-size:.73rem;color:var(--t2);line-height:1.5}
+
+/* ── MOBILE BOTTOM NAV ── */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--s1);border-top:1px solid var(--b1);padding-bottom:env(safe-area-inset-bottom)}
+.bnav-inner{display:flex;justify-content:space-around;padding:6px 0}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:none;color:var(--t3);cursor:pointer;padding:4px 2px;font-family:var(--sans);transition:.12s}
+.bnav-btn.active{color:var(--green)}
+.bnav-icon{font-size:1.1rem;line-height:1}
+.bnav-lbl{font-size:.58rem;font-weight:500}
+
+/* ── FOOTER ── */
+.footer{padding:16px 28px;padding-bottom:calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--b1);font-size:.68rem;color:var(--t3);line-height:1.6;margin-left:var(--sw)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:760px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .footer{margin-left:0}
+  .bottom-nav{display:block}
+  .page{padding:16px 14px 80px}
+  .g2,.g3,.g4,.rule-grid{grid-template-columns:1fr}
+  .ml-k{min-width:140px}
+  .ml{font-size:.68rem;padding:12px}
+  .card-body{padding:12px}
+  .bignum{font-size:1.3rem}
+  .export-inner{max-height:95vh}
+}
+@media(max-width:400px){
+  .page{padding:12px 10px 72px}
+  .ml-k{min-width:110px}
+}
+</style>
+</head>
+<body>
+
+<!-- DISCLAIMER -->
+<div id="disc">
+  <div class="disc-inner">
+    <h2>⚠ Haftungsausschluss &amp; Nutzungsbedingungen</h2>
+    <p>Dieses Tool dient ausschließlich als <strong>Orientierungshilfe</strong> zur überschlägigen Berechnung von Laserexpositionen auf Basis der TROS Laserstrahlung (Ausgabe 2018, Änderung 2021) und IEC 60825-1.</p>
+    <p><strong>Kein Ersatz für professionelle Begutachtung:</strong> Die Ergebnisse ersetzen nicht die verbindliche Gefährdungsbeurteilung durch einen qualifizierten <strong>Laserschutzbeauftragten (LSB)</strong> gemäß OStrV.</p>
+    <p><strong>Haftungsausschluss:</strong> Der Ersteller übernimmt keinerlei Haftung für Richtigkeit, Vollständigkeit oder Aktualität der Berechnungen. Nutzung auf eigene Verantwortung. Für Personen- oder Sachschäden wird ausdrücklich keine Haftung übernommen.</p>
+    <p><strong>Vereinfachungen:</strong> Idealer Gaußstrahl, C_E = 1, gleichmäßige Scangeschwindigkeit, achsenparallele Projektion.</p>
+    <button class="disc-accept" onclick="document.getElementById('disc').style.display='none'">Verstanden – Ich akzeptiere die Bedingungen</button>
+  </div>
+</div>
+
+<!-- EXPORT MODAL -->
+<div id="export-modal" class="hidden">
+  <div class="export-inner">
+    <div class="export-head">
+      <h3>📄 Berechnung exportieren</h3>
+      <button class="btn-icon" onclick="closeExport()">✕</button>
+    </div>
+    <div class="export-body">
+      <div style="font-size:.72rem;color:var(--t3);margin-bottom:10px">Fertig formatiert für das Laserschutzgutachten – kopieren oder herunterladen:</div>
+      <div id="export-text" class="export-text"></div>
+    </div>
+    <div class="export-foot">
+      <button class="btn-primary" style="flex:1" onclick="copyExport()">📋 Kopieren</button>
+      <button class="btn-sec" style="flex:1" onclick="downloadExport()">⬇ Als .txt herunterladen</button>
+      <button class="btn-sec" style="flex:1" onclick="printExport()">🖨 Drucken</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHELL -->
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-row">
+        <div class="brand-led"></div>
+        <div>
+          <div class="brand-title">Laser Sicherheitsrechner</div>
+          <div class="brand-ver">TROS 2021 · IEC 60825-1 · v5.0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-section">Berechnungen</div>
+    <button class="nav-item active" onclick="nav('mzb',this)"><span class="nav-icon">⚡</span>MZB-Analyse</button>
+    <button class="nav-item" onclick="nav('nohd',this)"><span class="nav-icon">📏</span>NOHD</button>
+    <button class="nav-item" onclick="nav('dazzle',this)"><span class="nav-icon">💡</span>Blendeffekt-Zonen</button>
+    <button class="nav-item" onclick="nav('divmeas',this)"><span class="nav-icon">📐</span>Divergenz messen</button>
+
+    <div class="nav-section">Verwaltung</div>
+    <button class="nav-item" onclick="nav('saved',this)" id="nav-saved"><span class="nav-icon">💾</span>Gespeicherte Berechnungen<span class="nav-badge" id="save-count">0</span></button>
+
+    <div class="nav-section">Referenz</div>
+    <button class="nav-item" onclick="nav('info',this)"><span class="nav-icon">📚</span>Grundlagen &amp; Normen</button>
+
+    <div class="sidebar-footer">
+      <button class="disc-btn-small" onclick="document.getElementById('disc').style.display='flex'">⚠ Haftungshinweis anzeigen</button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- ══ MZB ══ -->
+    <div class="page active" id="pg-mzb">
+    <div class="page-hd">MZB-Analyse</div>
+    <div class="page-sub">Bewertung nach TROS Laserstrahlung, Anh. 4, Tab. A4.7. Alle drei Impulsfolgen-Regeln werden geprüft; maßgeblich ist die restriktivste.</div>
+
+    <div class="g2">
+      <div>
+        <div class="card">
+          <div class="card-hd">Laser-Hardware</div>
+          <div class="card-body">
+            <div class="f">
+              <label>Geräte-Preset</label>
+              <select id="mzb_pre" onchange="applyPre('mzb')">
+                <option value="custom">Benutzerdefiniert</option>
+                <option value="ds500">DS-500RGB MK2 · 500 mW</option>
+                <option value="ds1000">DS-1000RGB MK3 · 1 W</option>
+                <option value="ds2000">DS-2000RGB MK4 · 2 W</option>
+                <option value="ds3000" selected>DS-3000RGB MK5 · 3,5 W</option>
+                <option value="ds4000">DS-4000RGB MK4 · 4 W</option>
+                <option value="ds6000">DS-6000RGB MK4 · 6 W</option>
+                <option value="pl2000">PL-2000RGB · 2 W</option>
+                <option value="pl3500">PL-3500RGB · 3,5 W</option>
+                <option value="cs1000">CS-1000RGB MKII · 1 W</option>
+                <option value="cs2000">CS-2000RGB MKIII · 2 W</option>
+              </select>
+            </div>
+            <table class="src">
+              <thead><tr><th></th><th></th><th>Leistung (mW)</th><th>λ (nm)</th></tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox" class="chk" id="m_ur" checked></td><td><div class="dot" style="background:#f87171"></div></td><td><input type="number" class="fi f" id="m_pr" value="1000" min="0" step="10"></td><td><input type="number" class="fi f" id="m_wr" value="638"></td></tr>
+                <tr><td><input type="checkbox" class="chk" id="m_ug" checked></td><td><div class="dot" style="background:#4ade80"></div></td><td><input type="number" class="fi f" id="m_pg" value="900"  min="0" step="10"></td><td><input type="number" class="fi f" id="m_wg" value="520"></td></tr>
+                <tr><td><input type="checkbox" class="chk" id="m_ub" checked></td><td><div class="dot" style="background:#60a5fa"></div></td><td><input type="number" class="fi f" id="m_pb" value="1600" min="0" step="10"></td><td><input type="number" class="fi f" id="m_wb" value="450"></td></tr>
+              </tbody>
+            </table>
+            <div class="divider"></div>
+            <div class="g2" style="margin-top:0">
+              <div class="f"><label>Divergenz φ₀ (mrad)</label><input type="number" id="m_div" value="1.0" step="0.1" min="0.1" oninput="liveUpdate()"></div>
+              <div class="f"><label>Strahldurchmesser d₀ (mm)</label><input type="number" id="m_d0" value="4.0" step="0.1" min="0.5" oninput="liveUpdate()"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">Optionale Vorsatzlinse</div>
+          <div class="card-body">
+            <div class="g2">
+              <div class="f">
+                <label>Brechkraft (Dioptrien)</label>
+                <input type="number" id="m_diop" value="0" step="0.25" oninput="syncLens('diop')">
+                <div class="hint">0 = keine · + Sammellinse · − Zerstreuungslinse</div>
+              </div>
+              <div class="f">
+                <label>Brennweite (mm)</label>
+                <input type="number" id="m_fl" placeholder="∞" step="10" oninput="syncLens('fl')">
+                <div class="hint">f = 1000 / P_dpt</div>
+              </div>
+            </div>
+            <div class="ibox" id="m_opt">Kein optischer Einfluss.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">Laser dimmen</div>
+          <div class="card-body">
+            <div class="f">
+              <label>Leistung — 100 % = volle Leistung</label>
+              <div style="display:flex;gap:9px;align-items:center">
+                <input type="range" id="m_dim" min="1" max="100" value="100" oninput="$('m_dimn').value=this.value;liveUpdate()" style="flex:1;accent-color:var(--green)">
+                <input type="number" id="m_dimn" value="100" min="1" max="100" step="1" oninput="$('m_dim').value=this.value;liveUpdate()" style="width:56px;padding:6px 8px;font-size:.82rem;font-family:var(--mono);background:var(--s2);border:1px solid var(--b2);color:var(--t1);border-radius:4px">
+                <span style="font-size:.8rem;color:var(--t3)">%</span>
+              </div>
+            </div>
+            <div id="m_dim_info" class="ibox">Keine Reduktion – volle Leistung.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-hd">Scan-Szenario</div>
+          <div class="card-body">
+            <div class="msw">
+              <button id="mb_sc" class="on" onclick="mzbMode='scan';$('mb_sc').classList.add('on');$('mb_st').classList.remove('on');$('m_sp').style.display='block';$('m_stills').style.display='none'">Scanning (überwacht)</button>
+              <button id="mb_st" onclick="mzbMode='still';$('mb_st').classList.add('on');$('mb_sc').classList.remove('on');$('m_sp').style.display='none';$('m_stills').style.display='block'">Stillstand (Fehlerfall)</button>
+            </div>
+            <div id="m_sp">
+              <div class="g2"><div class="f"><label>Abstand r (m)</label><input type="number" id="m_dist" value="5.0" step="0.5" min="0.1"></div><div class="f"><label>Kreis-Durchmesser D (m)</label><input type="number" id="m_diam" value="6.0" step="0.5" min="0.1"></div></div>
+              <div class="f"><label>Scan-Frequenz f (Hz)</label><input type="number" id="m_freq" value="50" step="1" min="1"><div class="hint">N = ⌊0,25 × f⌋ Impulse in T_obs</div></div>
+            </div>
+            <div id="m_stills" style="display:none">
+              <div class="f"><label>Abstand r (m)</label><input type="number" id="m_distS" value="5.0" step="0.5" min="0.1"></div>
+              <div class="wbox">Stillstand: t = 0,25 s (Lidschlussreflex). Nur als Fehlerfall-Szenario.</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="calcMZB()" style="margin-bottom:12px">▶ Analyse starten</button>
+
+        <div class="card">
+          <div class="card-hd">Live-Übersicht</div>
+          <div class="card-body">
+            <div class="g2">
+              <div><div class="stat-lbl">Gesamtleistung</div><div id="lv_p" class="stat-val">—</div></div>
+              <div><div class="stat-lbl">Effektive Divergenz</div><div id="lv_div" class="stat-val">—</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="mzb_res" class="hidden">
+      <div id="mzb_sbar" class="sbar safe">
+        <div>
+          <div id="mzb_slabel" class="sbar-lbl safe">—</div>
+          <div id="mzb_ssub" class="sbar-sub">—</div>
+        </div>
+        <div class="sbar-actions">
+          <button class="btn-icon" onclick="saveMZB()" title="Speichern">💾 Speichern</button>
+          <button class="btn-icon" onclick="exportMZB()" title="Exportieren">📄 Export</button>
+        </div>
+      </div>
+
+      <div class="g3" style="margin-bottom:12px">
+        <div class="stat-cell"><div class="stat-lbl">Strahl @ Abstand</div><div id="res_beam" class="stat-val" style="color:var(--blue)">—</div></div>
+        <div class="stat-cell"><div class="stat-lbl">Berechnungsblende</div><div id="res_aper" class="stat-val">—</div></div>
+        <div class="stat-cell"><div class="stat-lbl">Peak-Bestr.-stärke E</div><div id="res_e" class="stat-val">—</div></div>
+      </div>
+
+      <div class="rule-grid">
+        <div class="rc" id="rc1"><div class="rc-num">Regel 1</div><div class="rc-title">Einzelimpuls<br><span style="color:var(--t3);font-size:.66rem">H₁ ≤ H_EGW(t_p)</span></div><div class="rc-pct" id="r1p">—</div><div class="rc-bar"><div class="rc-bar-fill" id="rb1"></div></div><div class="rc-detail" id="rd1"></div><div class="rc-badge" id="rbg1" style="display:none">◀ Maßgeblich</div></div>
+        <div class="rc" id="rc2"><div class="rc-num">Regel 2</div><div class="rc-title">Impulsgruppe 0,25 s<br><span style="color:var(--t3);font-size:.66rem">N·H₁ ≤ H_EGW(0,25 s)</span></div><div class="rc-pct" id="r2p">—</div><div class="rc-bar"><div class="rc-bar-fill" id="rb2"></div></div><div class="rc-detail" id="rd2"></div><div class="rc-badge" id="rbg2" style="display:none">◀ Maßgeblich</div></div>
+        <div class="rc" id="rc3"><div class="rc-num">Regel 3</div><div class="rc-title">Mittlere Bestr.-stärke<br><span style="color:var(--t3);font-size:.66rem">E_mean ≤ E_EGW(0,25 s)</span></div><div class="rc-pct" id="r3p">—</div><div class="rc-bar"><div class="rc-bar-fill" id="rb3"></div></div><div class="rc-detail" id="rd3"></div><div class="rc-badge" id="rbg3" style="display:none">◀ Maßgeblich</div></div>
+      </div>
+
+      <!-- Empfehlungen -->
+      <div id="lens_rec" class="card hidden" style="border-color:rgba(245,158,11,.25);margin-bottom:12px">
+        <div class="card-hd" style="color:var(--amber)">Empfehlung – Linse zur MZB-Einhaltung</div>
+        <div class="card-body">
+          <div class="g3">
+            <div class="stat-cell"><div class="stat-lbl">Brechkraft (mind.)</div><div id="rec_diop" class="stat-val" style="color:var(--amber)">—</div></div>
+            <div class="stat-cell"><div class="stat-lbl">Brennweite</div><div id="rec_fl" class="stat-val" style="color:var(--amber)">—</div></div>
+            <div class="stat-cell"><div class="stat-lbl">Nötige Divergenz φ_eff</div><div id="rec_div" class="stat-val" style="color:var(--amber)">—</div></div>
+          </div>
+          <div class="ibox" id="rec_hint" style="margin-top:9px">—</div>
+        </div>
+      </div>
+      <div id="dim_rec" class="card hidden" style="border-color:rgba(96,165,250,.2);margin-bottom:12px">
+        <div class="card-hd" style="color:var(--blue)">Alternative – Dimmung auf MZB-Grenze</div>
+        <div class="card-body">
+          <div class="g2">
+            <div class="stat-cell"><div class="stat-lbl">Max. zulässige Leistung</div><div id="rec_p" class="stat-val" style="color:var(--blue)">—</div></div>
+            <div class="stat-cell"><div class="stat-lbl">Entspricht Dimmung auf</div><div id="rec_dim" class="stat-val" style="color:var(--blue)">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">Rechenweg · TROS Teil 2, Anh. 4, Tab. A4.7</div>
+        <div class="card-body" style="padding:0"><div class="ml" id="mzb_log"></div></div>
+      </div>
+    </div>
+    </div><!-- /pg-mzb -->
+
+    <!-- ══ NOHD ══ -->
+    <div class="page" id="pg-nohd">
+    <div class="page-hd">NOHD – Nominaler Augensicherheitsabstand</div>
+    <div class="page-sub">Abstand, ab dem Direktblick ungefährlich ist. Basis: Stillstand t = 0,25 s, C_E = 1.</div>
+    <div class="g2">
+      <div>
+        <div class="card"><div class="card-hd">Parameter</div><div class="card-body">
+          <div class="f"><label>Geräte-Preset</label>
+            <select id="nh_pre" onchange="applyPre('nohd')">
+              <option value="custom">Benutzerdefiniert</option>
+              <option value="ds1000">DS-1000RGB MK3</option><option value="ds2000">DS-2000RGB MK4</option>
+              <option value="ds3000" selected>DS-3000RGB MK5</option><option value="ds4000">DS-4000RGB MK4</option>
+              <option value="ds6000">DS-6000RGB MK4</option>
+            </select>
+          </div>
+          <div class="f"><label>Gesamtleistung P (mW)</label><input type="number" id="nh_p" value="3500" min="1" step="50"><div class="hint">Konservativ: Summe aller Quellen</div></div>
+          <div class="g2" style="margin-top:0">
+            <div class="f"><label>Divergenz φ (mrad)</label><input type="number" id="nh_div" value="1.0" step="0.1" min="0.05"></div>
+            <div class="f"><label>d₀ (mm)</label><input type="number" id="nh_d0" value="4.0" step="0.1"></div>
+          </div>
+          <div class="f"><label>Fernglas-Vergrößerung (ENOHD, 1 = kein)</label><input type="number" id="nh_bino" value="1" min="1" max="20"></div>
+          <button class="btn-primary" onclick="calcNOHD()">▶ NOHD berechnen</button>
+        </div></div>
+      </div>
+      <div id="nh_res" class="hidden">
+        <div class="card"><div class="card-hd">Ergebnis</div><div class="card-body">
+          <div style="margin-bottom:14px"><div class="stat-lbl">NOHD (ohne opt. Hilfsmittel)</div><div class="bignum" id="nh_val" style="color:var(--red)">—</div><div class="bigunit">Meter</div></div>
+          <div id="nh_erow" style="display:none;margin-bottom:14px"><div class="stat-lbl">ENOHD (mit <span id="nh_blbl">—</span>× Fernglas)</div><div class="bignum" id="nh_eval" style="color:var(--amber)">—</div><div class="bigunit">Meter</div></div>
+          <div class="divider"></div>
+          <div id="nh_zones"></div>
+          <div class="divider"></div>
+          <div class="ml" id="nh_log"></div>
+        </div></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ══ DAZZLE ══ -->
+    <div class="page" id="pg-dazzle">
+    <div class="page-hd">Blendeffekt-Zonen</div>
+    <div class="page-sub">Augengefährdung, temporäre Blendung (Dazzle) und visuelle Störung (Glare) nach Abstand.</div>
+    <div class="g2">
+      <div>
+        <div class="card"><div class="card-hd">Parameter</div><div class="card-body">
+          <div class="f"><label>Geräte-Preset</label>
+            <select id="dz_pre" onchange="applyPre('daz')">
+              <option value="custom">Benutzerdefiniert</option>
+              <option value="ds1000">DS-1000RGB MK3</option><option value="ds2000">DS-2000RGB MK4</option>
+              <option value="ds3000" selected>DS-3000RGB MK5</option><option value="ds4000">DS-4000RGB MK4</option>
+            </select>
+          </div>
+          <div class="f"><label>Gesamtleistung P (mW)</label><input type="number" id="dz_p" value="3500" min="1" step="50"></div>
+          <div class="g2" style="margin-top:0">
+            <div class="f"><label>Divergenz φ (mrad)</label><input type="number" id="dz_div" value="1.0" step="0.1"></div>
+            <div class="f"><label>d₀ (mm)</label><input type="number" id="dz_d0" value="4.0" step="0.1"></div>
+          </div>
+          <div class="g2" style="margin-top:0">
+            <div class="f"><label>Scan-Frequenz f (Hz)</label><input type="number" id="dz_freq" value="50" step="1" min="1"></div>
+            <div class="f"><label>Kreis-Ø D (m)</label><input type="number" id="dz_diam" value="6.0" step="0.5" min="0.1"></div>
+          </div>
+          <button class="btn-primary" onclick="calcDazzle()">▶ Zonen berechnen</button>
+        </div></div>
+      </div>
+      <div id="dz_res" class="hidden">
+        <div class="card"><div class="card-hd">Wirkungszonen</div><div class="card-body">
+          <div id="dz_zones"></div>
+          <div class="ibox" style="margin-top:10px"><strong>Schwellenwerte:</strong><br>Gefahrenzone: TROS Tab. A4.7, Regel 2.<br>Dazzle: E ≥ 25 W/m² (EN 60825-1).<br>Glare: E ≥ 1 W/m² (visuelle Störung).</div>
+          <div class="divider"></div>
+          <div class="ml" id="dz_log"></div>
+        </div></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ══ DIVERGENZ MESSEN ══ -->
+    <div class="page" id="pg-divmeas">
+    <div class="page-hd">Divergenz selbst bestimmen</div>
+    <div class="page-sub">Du brauchst nur ein Maßband und ein Blatt Papier.</div>
+    <div class="card" style="margin-bottom:14px"><div class="card-hd">Schritt-für-Schritt-Anleitung</div><div class="card-body">
+      <div class="step-row"><div class="step-num">1</div><div><div class="step-title">Laser waagerecht aufstellen, auf helle Wand richten</div><div class="step-body">Eine Farbe isoliert scannen (z. B. nur Rot). Wand möglichst weiß oder hell.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div><div class="step-title">Nahe Messung (r₁) – z. B. 1 m</div><div class="step-body">Blatt Papier in den Strahl halten. Leuchtfleck-Durchmesser messen – von Kante zu Kante in mm.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div><div class="step-title">Weite Messung (r₂) – mind. +2 m weiter</div><div class="step-body">Gleiche Methode. Der Fleck muss größer sein als bei r₁.</div></div></div>
+      <svg viewBox="0 0 500 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;margin-top:8px;background:var(--bg);border:1px solid var(--b1);border-radius:5px;padding:8px">
+        <rect x="10" y="36" width="36" height="18" rx="3" fill="#191919" stroke="#2a2a2a"/>
+        <text x="28" y="48" font-size="6" fill="#555" text-anchor="middle" font-family="sans-serif">LASER</text>
+        <polygon points="46,44 190,32 190,58" fill="rgba(74,222,128,.07)"/>
+        <line x1="46" y1="45" x2="190" y2="34" stroke="#4ade80" stroke-width="1" stroke-dasharray="4,3" opacity=".4"/>
+        <line x1="46" y1="45" x2="190" y2="56" stroke="#4ade80" stroke-width="1" stroke-dasharray="4,3" opacity=".4"/>
+        <line x1="46" y1="45" x2="390" y2="18" stroke="#4ade80" stroke-width="1" stroke-dasharray="4,3" opacity=".25"/>
+        <line x1="46" y1="45" x2="390" y2="72" stroke="#4ade80" stroke-width="1" stroke-dasharray="4,3" opacity=".25"/>
+        <line x1="190" y1="16" x2="190" y2="74" stroke="#2a2a2a" stroke-width="5"/>
+        <line x1="190" y1="34" x2="190" y2="56" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+        <text x="190" y="84" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">r₁, d₁</text>
+        <line x1="390" y1="6" x2="390" y2="84" stroke="#2a2a2a" stroke-width="5"/>
+        <line x1="390" y1="18" x2="390" y2="72" stroke="#4ade80" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        <text x="390" y="92" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">r₂, d₂</text>
+      </svg>
+    </div></div>
+    <div class="g2">
+      <div>
+        <div class="card"><div class="card-hd">Messwerte eingeben</div><div class="card-body">
+          <div style="font-size:.72rem;color:var(--t3);margin-bottom:10px">Messung 1 – nah</div>
+          <div class="g2"><div class="f"><label>Abstand r₁ (m)</label><input type="number" id="dv_r1" value="1.0" step="0.1" min="0"><div class="hint">z. B. 1,0 m</div></div><div class="f"><label>Fleck-Ø d₁ (mm)</label><input type="number" id="dv_d1" value="5.0" step="0.5" min="0.1"></div></div>
+          <div style="font-size:.72rem;color:var(--t3);margin-bottom:10px;margin-top:4px">Messung 2 – weiter weg</div>
+          <div class="g2" style="margin-top:0"><div class="f"><label>Abstand r₂ (m)</label><input type="number" id="dv_r2" value="5.0" step="0.1" min="0"><div class="hint">mind. +2 m mehr</div></div><div class="f"><label>Fleck-Ø d₂ (mm)</label><input type="number" id="dv_d2" value="9.0" step="0.5" min="0.1"><div class="hint">muss &gt; d₁</div></div></div>
+          <div style="margin-top:10px"><button class="btn-primary" onclick="calcDivMeas()">▶ Divergenz berechnen</button></div>
+        </div></div>
+      </div>
+      <div id="dv_res" class="hidden">
+        <div class="card"><div class="card-hd">Ergebnis</div><div class="card-body">
+          <div style="margin-bottom:13px"><div class="stat-lbl">Divergenz φ</div><div class="bignum" id="dv_phi" style="color:var(--blue)">—</div><div class="bigunit">mrad</div></div>
+          <div style="margin-bottom:13px"><div class="stat-lbl">Strahldurchmesser d₀ (bei r = 0)</div><div class="bignum" id="dv_d0" style="color:var(--blue)">—</div><div class="bigunit">mm</div></div>
+          <div class="divider"></div>
+          <div class="ml" id="dv_log"></div>
+          <div class="ibox" style="margin-top:8px">✓ Werte direkt in MZB- oder NOHD-Rechner übernehmen.</div>
+        </div></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ══ GESPEICHERT ══ -->
+    <div class="page" id="pg-saved">
+    <div class="page-hd">Gespeicherte Berechnungen</div>
+    <div class="page-sub">Berechnungen werden lokal auf diesem Gerät gespeichert. Tippe auf einen Eintrag um die Details anzuzeigen oder zu exportieren.</div>
+    <div id="saves-list"></div>
+    <div id="save-detail" class="hidden">
+      <div class="divider"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-size:.84rem;font-weight:600" id="save-detail-title">—</div>
+        <div style="display:flex;gap:7px">
+          <button class="btn-icon" onclick="exportSaved()" title="Exportieren">📄 Export</button>
+          <button class="btn-icon" onclick="$('save-detail').classList.add('hidden')">✕</button>
+        </div>
+      </div>
+      <div class="ml" id="save-detail-log"></div>
+    </div>
+    </div>
+
+    <!-- ══ GRUNDLAGEN ══ -->
+    <div class="page" id="pg-info">
+    <div class="page-hd">Grundlagen &amp; Normen</div>
+    <div class="page-sub">Kurzreferenz zu Formeln, Grenzwerten und Regelwerken.</div>
+    <div class="card"><div class="card-hd">Geltende Regelwerke</div><div class="card-body"><div class="ml" style="line-height:2">
+      <div><strong>TROS Laserstrahlung</strong> – Technische Regeln zur OStrV, Teil 1–3 + Allgemeines. Ausgabe 2018, Änderung 2021 (GMBl 2021 S. 1002).</div>
+      <div><strong>IEC / DIN EN 60825-1:2014</strong> – Sicherheit von Lasereinrichtungen, Klassifizierung.</div>
+      <div><strong>OStrV</strong> – Verordnung zu künstlicher optischer Strahlung (2010), umsetzt EU-RL 2006/25/EG.</div>
+      <div><strong>BGV B2 / DGUV Vorschrift 11</strong> – UVV Laserstrahlung.</div>
+    </div></div></div>
+    <div class="card"><div class="card-hd">MZB-Grenzwert Auge · 400–700 nm</div><div class="card-body"><div class="ml">
+      <div class="ml-f">H_EGW(t) = 18 × C_E × t^0,75 [J/m²]  —  für 18 µs ≤ t ≤ 10 s</div>
+      <div class="ml-f">H_EGW = 20 mJ/m²  —  für t &lt; 18 µs (adiabatisches Regime, Tab. A4.4)</div>
+      <div>C_E = 1 für Punktquellen (α &lt; 1,5 mrad). Messblende: 7 mm.</div>
+    </div></div></div>
+    <div class="card"><div class="card-hd">Drei-Regeln (Tab. A4.7)</div><div class="card-body"><div class="ml">
+      <div class="ml-f">Regel 1: H₁ = E × t_p ≤ H_EGW(t_p)</div>
+      <div class="ml-f">Regel 2: N × H₁ ≤ H_EGW(0,25 s)  —  N = ⌊0,25 × f⌋</div>
+      <div class="ml-f">Regel 3: E × DC ≤ H_EGW(0,25 s) / 0,25  —  DC = t_p × f</div>
+      <div style="color:var(--t3)">t_p = 7 mm / Bahngeschwindigkeit</div>
+    </div></div></div>
+    <div class="card"><div class="card-hd">NOHD-Formel</div><div class="card-body"><div class="ml">
+      <div class="ml-f">NOHD = (√(4P / (π × E_EGW)) × 1000 − d₀) / φ  [m]</div>
+      <div>E_EGW = H_EGW(0,25 s) / 0,25 ≈ 25,46 W/m²</div>
+    </div></div></div>
+    <div class="card" style="border-color:rgba(245,158,11,.2)"><div class="card-hd" style="color:var(--amber)">Praxis-Hinweise</div><div class="card-body"><div class="ml" style="line-height:1.9;color:#888">
+      <div>• Reale Laser haben M² &gt; 1 – höhere tatsächliche Bestrahlungsstärke möglich.</div>
+      <div>• An Scan-Umkehrpunkten sinkt v → t_p steigt → konservativer rechnen.</div>
+      <div>• Scanner Fail-Safety: Hardware-Interlock ist gesetzlich erforderlich (OStrV §6).</div>
+      <div>• Laserschutzbeauftragter (LSB) nach OStrV §5 für Klasse 3B und 4 vorgeschrieben.</div>
+      <div>• Alle Ergebnisse sind Orientierungswerte – verbindlich nur durch messtechnische Verifikation.</div>
+    </div></div></div>
+    </div><!-- /pg-info -->
+
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<!-- FOOTER -->
+<div class="footer">
+  Showlaser Sicherheitsrechner · Orientierungshilfe nach TROS Laserstrahlung 2021 / IEC 60825-1 ·
+  <strong style="color:#3a3a3a">Kein Ersatz für Beurteilung durch qualifizierten Laserschutzbeauftragten (LSB) gemäß OStrV.</strong><br>
+  Ersteller übernimmt keinerlei Haftung. Nutzung auf eigene Verantwortung.
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="bnav-inner">
+    <button class="bnav-btn active" id="bn-mzb" onclick="nav('mzb',this,true)"><span class="bnav-icon">⚡</span><span class="bnav-lbl">MZB</span></button>
+    <button class="bnav-btn" id="bn-nohd" onclick="nav('nohd',this,true)"><span class="bnav-icon">📏</span><span class="bnav-lbl">NOHD</span></button>
+    <button class="bnav-btn" id="bn-dazzle" onclick="nav('dazzle',this,true)"><span class="bnav-icon">💡</span><span class="bnav-lbl">Blend</span></button>
+    <button class="bnav-btn" id="bn-divmeas" onclick="nav('divmeas',this,true)"><span class="bnav-icon">📐</span><span class="bnav-lbl">Div.</span></button>
+    <button class="bnav-btn" id="bn-saved" onclick="nav('saved',this,true)"><span class="bnav-icon">💾</span><span class="bnav-lbl">Saves</span></button>
+  </div>
+</nav>
+
+<script>
+// ── GLOBALS ──
+const $=id=>document.getElementById(id);
+let mzbMode='scan';
+let lastMZBResult=null; // for save/export
+
+const PRE={
+  ds500:{p:500,div:.9,d0:2.5,pr:100,pg:100,pb:300},
+  ds1000:{p:1000,div:.9,d0:3,pr:200,pg:250,pb:550},
+  ds2000:{p:2000,div:.9,d0:4,pr:450,pg:400,pb:1150},
+  ds3000:{p:3500,div:1,d0:4,pr:1000,pg:900,pb:1600},
+  ds4000:{p:4000,div:.9,d0:4,pr:1000,pg:1100,pb:1900},
+  ds6000:{p:6000,div:1,d0:5,pr:1500,pg:1500,pb:3000},
+  pl2000:{p:2000,div:.8,d0:4,pr:500,pg:500,pb:1000},
+  pl3500:{p:3500,div:.8,d0:4,pr:800,pg:900,pb:1800},
+  cs1000:{p:1000,div:.9,d0:3,pr:200,pg:250,pb:550},
+  cs2000:{p:2000,div:.9,d0:4,pr:450,pg:500,pb:1050},
+};
+
+// ── NAVIGATION ──
+function nav(name, btn, isMobile=false){
+  // Save scroll of current active page before switching
+  const curPage = document.querySelector('.page.active');
+  if(curPage) sessionStorage.setItem('scroll_'+curPage.id, window.scrollY);
+
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(e=>e.classList.remove('active'));
+  $('pg-'+name).classList.add('active');
+  if(isMobile){
+    const bn=$('bn-'+name);if(bn)bn.classList.add('active');
+  } else {
+    if(btn) btn.classList.add('active');
+    const bn=$('bn-'+name);if(bn)bn.classList.add('active');
+  }
+  if(name==='saved') renderSaves();
+
+  // Restore scroll position for this page
+  const savedScroll = sessionStorage.getItem('scroll_pg-'+name);
+  if(savedScroll !== null){
+    requestAnimationFrame(()=>window.scrollTo({top:+savedScroll, behavior:'instant'}));
+  } else {
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+}
+
+// ── PRESETS ──
+function applyPre(t){
+  const v=t==='mzb'?$('mzb_pre').value:t==='nohd'?$('nh_pre').value:$('dz_pre').value;
+  if(v==='custom')return;
+  const p=PRE[v];if(!p)return;
+  if(t==='mzb'){
+    $('m_pr').value=p.pr;$('m_pg').value=p.pg;$('m_pb').value=p.pb;
+    $('m_div').value=p.div;$('m_d0').value=p.d0;
+    $('m_ur').checked=$('m_ug').checked=$('m_ub').checked=true;
+    liveUpdate();
+  }else if(t==='nohd'){$('nh_p').value=p.p;$('nh_div').value=p.div;$('nh_d0').value=p.d0;}
+  else{$('dz_p').value=p.p;$('dz_div').value=p.div;$('dz_d0').value=p.d0;}
+}
+
+// ── LENS SYNC ──
+function syncLens(src){
+  if(src==='diop'){
+    const d=+$('m_diop').value||0;
+    $('m_fl').value=d!==0?(1000/d).toFixed(0):'';
+  }else{
+    const f=+$('m_fl').value;
+    $('m_diop').value=f>0?(1000/f).toFixed(3):'0';
+  }
+  liveUpdate();
+}
+
+// ── LIVE UPDATE ──
+function liveUpdate(){
+  const div0=+$('m_div').value||0,d0=+$('m_d0').value||1,diop=+$('m_diop').value||0;
+  const divE=Math.max(.05,div0-(d0/2)*diop);
+  const dim=+$('m_dim').value||100;
+  let pr=0,pg=0,pb=0;
+  if($('m_ur').checked)pr=+$('m_pr').value||0;
+  if($('m_ug').checked)pg=+$('m_pg').value||0;
+  if($('m_ub').checked)pb=+$('m_pb').value||0;
+  const tot=(pr+pg+pb)*(dim/100);
+  $('lv_p').textContent=tot.toFixed(0)+' mW'+(dim<100?` (${dim} %)`:'');
+  $('lv_div').textContent=divE.toFixed(3)+' mrad';
+  $('m_dim_info').innerHTML=dim>=100?'Keine Reduktion – volle Leistung.':`Leistung: <strong>${tot.toFixed(0)} mW</strong> (${dim} % von ${(pr+pg+pb).toFixed(0)} mW).`;
+  const opt=$('m_opt');
+  if(diop===0){opt.innerHTML='Kein optischer Einfluss.';}
+  else{
+    const fl=diop!==0?(1000/diop).toFixed(0):null;
+    const ratio=(div0/divE).toFixed(2);
+    opt.innerHTML=`φ_eff = ${divE.toFixed(3)} mrad${fl?` · f = ${fl} mm`:''} · ${diop>0?`Sammellinse: +${ratio}× Aufweitung (sicherer)`:`Zerstreuungslinse: ${ratio}× Fokussierung (kritischer)`}`;
+  }
+}
+
+// ── PHYSICS ──
+const T1=18e-6,HT1=20e-3;
+function Hegw(t){return t<T1?HT1:18*Math.pow(t,.75);}
+function fmtT(t){if(t>=1)return t.toFixed(3)+' s';if(t>=1e-3)return(t*1e3).toFixed(3)+' ms';if(t>=1e-6)return(t*1e6).toFixed(2)+' µs';return(t*1e9).toFixed(1)+' ns';}
+function rcol(r){return r>1?'var(--red)':r>.75?'var(--amber)':'var(--green)';}
+
+function computeRmax(PW,divE,d0,dist,mode,freq,diam){
+  const dBeam=d0+dist*divE,dEff=Math.max(dBeam,7),A=Math.PI*Math.pow(dEff/2/1000,2),E=PW/A;
+  let tp,N;
+  if(mode==='scan'){const v=Math.PI*diam*freq;tp=.007/v;N=Math.floor(.25*freq);}
+  else{tp=.25;N=1;}
+  const H1=E*tp,r1=H1/Hegw(tp);
+  const r2=N*H1/Hegw(.25);
+  const r3=mode==='scan'?(E*tp*freq)/(Hegw(.25)/.25):r2;
+  return Math.max(r1,r2,r3);
+}
+
+// ── MZB CALC ──
+function calcMZB(){
+  const d0=+$('m_d0').value,div0=+$('m_div').value,diop=+$('m_diop').value||0;
+  const dist=mzbMode==='scan'?+$('m_dist').value:+$('m_distS').value;
+  const freq=+$('m_freq').value,diam=+$('m_diam').value,dim=+$('m_dim').value||100;
+  const divE=Math.max(.05,div0-(d0/2)*diop),delta=(d0/2)*diop;
+  let pr=0,pg=0,pb=0;
+  if($('m_ur').checked)pr=+$('m_pr').value||0;
+  if($('m_ug').checked)pg=+$('m_pg').value||0;
+  if($('m_ub').checked)pb=+$('m_pb').value||0;
+  const P_full=(pr+pg+pb)/1000,P=P_full*(dim/100);
+  const dBeam=d0+dist*divE,dEff=Math.max(dBeam,7),A=Math.PI*Math.pow(dEff/2/1000,2),E=P/A;
+  let tp,N,v;
+  if(mzbMode==='scan'){v=Math.PI*diam*freq;tp=.007/v;N=Math.floor(.25*freq);}
+  else{tp=.25;N=1;v=null;}
+  const H1=E*tp,He1=Hegw(tp),r1=H1/He1;
+  const Hs=N*H1,He2=Hegw(.25),r2=Hs/He2;
+  const Ee2=He2/.25,DC=tp*freq,Em=E*DC,r3=mzbMode==='scan'?Em/Ee2:r2;
+  const rmax=Math.max(r1,r2,r3),bind=r1>=r2&&r1>=r3?1:r2>=r3?2:3;
+
+  // Stat cells
+  $('res_beam').textContent=dBeam.toFixed(2)+' mm';
+  $('res_aper').textContent=dEff.toFixed(2)+' mm';
+  $('res_e').textContent=E.toExponential(3)+' W/m²';
+
+  $('mzb_res').classList.remove('hidden');
+  const sb=$('mzb_sbar'),sl=$('mzb_slabel'),ss=$('mzb_ssub');
+  if(rmax<=1){sb.className='sbar safe';sl.className='sbar-lbl safe';sl.textContent='✓ Sicher – MZB eingehalten';ss.textContent=`Alle TROS-Regeln OK · Maßgeblich: Regel ${bind} (${(rmax*100).toFixed(1)} %)`;}
+  else{sb.className='sbar danger';sl.className='sbar-lbl danger';sl.textContent='✗ MZB überschritten';ss.textContent=`Regel ${bind} verletzt (${(rmax*100).toFixed(1)} %) · Schutzmaßnahmen erforderlich`;}
+
+  function setR(i,rat,det){
+    $('r'+i+'p').textContent=(rat*100).toFixed(1)+' %';$('r'+i+'p').style.color=rcol(rat);
+    const b=$('rb'+i);b.style.width=Math.min(100,rat*100)+'%';b.style.background=rcol(rat);
+    $('rd'+i).innerHTML=det;
+    $('rbg'+i).style.display=bind===i?'block':'none';
+    $('rc'+i).style.borderColor=bind===i?rcol(rat):'';
+  }
+  const tpi=tp<T1?` <span style="color:var(--amber)">(t < 18 µs → Untergrenze)</span>`:'';
+  setR(1,r1,`H₁ = ${H1.toExponential(3)} J/m²<br>H_EGW(${fmtT(tp)}) = ${He1.toExponential(3)} J/m²${tpi}`);
+  setR(2,r2,`H_ges = ${N}×${H1.toExponential(2)} = ${Hs.toExponential(3)} J/m²<br>H_EGW(0,25 s) = ${He2.toFixed(4)} J/m²`);
+  setR(3,r3,mzbMode==='scan'?`E_mean = ${Em.toExponential(3)} W/m²<br>E_EGW = ${Ee2.toFixed(3)} W/m²`:`Stillstand: DC=100 %, entspricht Regel 2`);
+
+  // Lens rec
+  const lR=$('lens_rec'),dR=$('dim_rec');
+  if(rmax>1){
+    let lo=divE,hi=500;
+    if(computeRmax(P,hi,d0,dist,mzbMode,freq,diam)<=1){
+      for(let i=0;i<80;i++){const m=(lo+hi)/2;computeRmax(P,m,d0,dist,mzbMode,freq,diam)>1?lo=m:hi=m;}
+      const divN=(lo+hi)/2,dN=(div0-divN)/(d0/2),flN=dN!==0?Math.abs(1000/dN):null;
+      lR.classList.remove('hidden');
+      $('rec_diop').textContent=dN.toFixed(2)+' dpt';
+      $('rec_fl').textContent=flN?flN.toFixed(0)+' mm':'—';
+      $('rec_div').textContent=divN.toFixed(3)+' mrad';
+      $('rec_hint').textContent=dN<0
+        ?'Zerstreuungslinse (neg. Brechkraft) → Strahl divergiert stärker → größerer Spot → geringere E. Näherung für dünne Linse am Strahlaustritt.'
+        :'Sammellinse (pos. Brechkraft). Näherung für dünne Linse am Strahlaustritt.';
+    }else{lR.classList.add('hidden');}
+    let plo=0,phi=P;
+    for(let i=0;i<80;i++){const pm=(plo+phi)/2;computeRmax(pm,divE,d0,dist,mzbMode,freq,diam)>1?phi=pm:plo=pm;}
+    const Ps=(plo+phi)/2,dp=P_full>0?Ps/P_full*100:0;
+    dR.classList.remove('hidden');$('rec_p').textContent=(Ps*1000).toFixed(0)+' mW';$('rec_dim').textContent=dp.toFixed(1)+' %';
+  }else{lR.classList.add('hidden');dR.classList.add('hidden');}
+
+  const scanB=mzbMode==='scan'?`
+<div class="ml-r"><span class="ml-k">Kreisumfang U = π×D</span><span class="ml-v">π×${diam}=${(Math.PI*diam).toFixed(4)} m</span></div>
+<div class="ml-r"><span class="ml-k">Bahngeschwindigkeit v=U×f</span><span class="ml-v">${(Math.PI*diam).toFixed(4)}×${freq}=${v.toFixed(3)} m/s</span></div>
+<div class="ml-f">t_p = 0,007 / v</div>
+<div class="ml-r"><span class="ml-k">Einzelimpuls t_p</span><span class="ml-v">${fmtT(tp)} ${tp<T1?'→ Untergrenze!':''}</span></div>
+<div class="ml-f">N = ⌊0,25×f⌋</div>
+<div class="ml-r"><span class="ml-k">Impulse N in 0,25 s</span><span class="ml-v">⌊0,25×${freq}⌋ = ${N}</span></div>`
+:`<div class="ml-r"><span class="ml-k">Stillstand → t_p = 0,25 s</span><span class="ml-v">—</span></div>`;
+
+  const logHtml=`<div class="ml-s"><div class="ml-h">Eingaben</div>
+<div class="ml-r"><span class="ml-k">Preset / Modus</span><span class="ml-v">${$('mzb_pre').options[$('mzb_pre').selectedIndex].text} · ${mzbMode==='scan'?`Scanning ${freq} Hz, Ø${diam} m`:'Stillstand'}</span></div>
+<div class="ml-r"><span class="ml-k">Leistung (${dim}% gedimmt)</span><span class="ml-v">${(P*1000).toFixed(0)} mW = ${P.toFixed(4)} W</span></div>
+<div class="ml-r"><span class="ml-k">φ₀ / Linse ${diop} dpt / φ_eff</span><span class="ml-v">${div0} mrad → ${divE.toFixed(3)} mrad</span></div>
+<div class="ml-f">d(r) = d₀ [mm] + r [m] × φ_eff [mrad]</div>
+<div class="ml-r"><span class="ml-k">Strahldurchmesser @ ${dist} m</span><span class="ml-v">${dBeam.toFixed(3)} mm → Blende: ${dEff.toFixed(3)} mm → A=${A.toExponential(4)} m²</span></div>
+<div class="ml-r"><span class="ml-k">Peak-Bestrahlungsstärke E=P/A</span><span class="ml-v">${E.toExponential(4)} W/m²</span></div>
+</div>
+<div class="ml-s"><div class="ml-h">Zeitbasis (${mzbMode==='scan'?'Scanning':'Stillstand'})</div>${scanB}</div>
+<div class="ml-s"><div class="ml-h">Grenzwerte Tab. A4.4 (400–700 nm, C_E=1)</div>
+<div class="ml-f">H_EGW(t) = 18×t^0,75 J/m² für t≥18µs | 20 mJ/m² für t&lt;18µs</div>
+<div class="ml-r"><span class="ml-k">H_EGW(${fmtT(tp)})</span><span class="ml-v">${He1.toExponential(4)} J/m²</span></div>
+<div class="ml-r"><span class="ml-k">H_EGW(0,25 s)</span><span class="ml-v">${He2.toFixed(4)} J/m²</span></div>
+<div class="ml-r"><span class="ml-k">E_EGW = H_EGW/0,25</span><span class="ml-v">${Ee2.toFixed(3)} W/m²</span></div>
+</div>
+<div class="ml-s"><div class="ml-h">Drei-Regeln (Tab. A4.7)</div>
+<div class="ml-r"><span class="ml-k">Regel 1  H₁/H_EGW(t_p)</span><span class="ml-v ${r1<=1?'ml-ok':'ml-bad'}">${H1.toExponential(3)} / ${He1.toExponential(3)} = ${(r1*100).toFixed(2)} % ${r1<=1?'✓':'✗'}</span></div>
+<div class="ml-r"><span class="ml-k">Regel 2  N·H₁/H_EGW(0,25s)</span><span class="ml-v ${r2<=1?'ml-ok':'ml-bad'}">${Hs.toExponential(3)} / ${He2.toFixed(4)} = ${(r2*100).toFixed(2)} % ${r2<=1?'✓':'✗'}</span></div>
+<div class="ml-r"><span class="ml-k">Regel 3  E_mean/E_EGW</span><span class="ml-v ${r3<=1?'ml-ok':'ml-bad'}">${Em.toExponential(3)} / ${Ee2.toFixed(3)} = ${(r3*100).toFixed(2)} % ${r3<=1?'✓':'✗'}</span></div>
+<div class="ml-r"><span class="ml-k">Maßgeblich</span><span class="ml-v">Regel ${bind} (${(rmax*100).toFixed(1)} %)</span></div>
+</div>`;
+
+  $('mzb_log').innerHTML=logHtml;
+
+  // Save result object for export/save
+  lastMZBResult={
+    ts:new Date().toISOString(),
+    preset:$('mzb_pre').options[$('mzb_pre').selectedIndex].text,
+    mzbMode,dist,freq,diam,dim,d0,div0,diop,divE,
+    P_full_mW:(P_full*1000).toFixed(0),P_mW:(P*1000).toFixed(0),
+    dBeam,dEff,E,tp,N,v,H1,He1,r1,Hs,He2,r2,Ee2,DC,Em,r3,rmax,bind,
+    logHtml,safe:rmax<=1
+  };
+
+  $('mzb_res').scrollIntoView({behavior:'smooth',block:'start'});
+
+  // Persist results for this session (survives tab switches & background kill)
+  sessionStorage.setItem('mzb_res_html', $('mzb_res').outerHTML);
+  sessionStorage.setItem('mzb_result_obj', JSON.stringify(lastMZBResult));
+}
+
+// ── NOHD ──
+function calcNOHD(){
+  const P=+$('nh_p').value/1000,div=+$('nh_div').value||1,d0=+$('nh_d0').value||4,bino=+$('nh_bino').value||1;
+  const He2=Hegw(.25),Ee=He2/.25;
+  const dsm=Math.sqrt(4*P/(Math.PI*Ee))*1000;
+  const NOHD=Math.max(0,(dsm-d0)/div),ENOHD=NOHD*bino;
+  $('nh_val').textContent=NOHD.toFixed(1);$('nh_eval').textContent=ENOHD.toFixed(1);
+  $('nh_erow').style.display=bino>1?'block':'none';$('nh_blbl').textContent=bino;
+  $('nh_zones').innerHTML=[
+    `<div class="zone-r"><div class="zone-dot" style="background:var(--red)"></div><div class="zone-lbl">Augengefährdungsbereich</div><div class="zone-range">0 – ${NOHD.toFixed(1)} m</div><div class="zone-st" style="color:var(--red)">VERBOTEN</div></div>`,
+    bino>1?`<div class="zone-r"><div class="zone-dot" style="background:var(--amber)"></div><div class="zone-lbl">ENOHD (${bino}× Fernglas)</div><div class="zone-range">0 – ${ENOHD.toFixed(1)} m</div><div class="zone-st" style="color:var(--amber)">MIT OPTIK</div></div>`:'',
+    `<div class="zone-r"><div class="zone-dot" style="background:var(--green)"></div><div class="zone-lbl">Sicherheitsbereich</div><div class="zone-range">&gt; ${NOHD.toFixed(1)} m</div><div class="zone-st" style="color:var(--green)">SICHER</div></div>`,
+  ].join('');
+  $('nh_log').innerHTML=`<div class="ml-f">NOHD = (√(4P/(π×E_EGW))×1000 − d₀) / φ</div>
+<div class="ml-r"><span class="ml-k">E_EGW(0,25 s)</span><span class="ml-v">${He2.toFixed(4)}/0,25 = ${Ee.toFixed(3)} W/m²</span></div>
+<div class="ml-r"><span class="ml-k">d_sicher</span><span class="ml-v">√(4×${P.toFixed(4)}/π×${Ee.toFixed(3)}) = ${dsm.toFixed(2)} mm</span></div>
+<div class="ml-r"><span class="ml-k">NOHD = (${dsm.toFixed(2)} − ${d0}) / ${div}</span><span class="ml-v">${NOHD.toFixed(2)} m</span></div>
+${bino>1?`<div class="ml-r"><span class="ml-k">ENOHD = ${NOHD.toFixed(2)} × ${bino}</span><span class="ml-v">${ENOHD.toFixed(2)} m</span></div>`:''}`;
+  $('nh_res').classList.remove('hidden');
+  sessionStorage.setItem('nohd_res_html', $('nh_res').outerHTML);
+}
+
+// ── DAZZLE ──
+function calcDazzle(){
+  const P=+$('dz_p').value/1000,div=+$('dz_div').value||1,d0=+$('dz_d0').value||4,freq=+$('dz_freq').value||50,diam=+$('dz_diam').value||6;
+  const v=Math.PI*diam*freq,tp=.007/v,N=Math.floor(.25*freq),He2=Hegw(.25);
+  const Elim=He2/(N*tp);
+  function rd(Et){if(Et<=0)return Infinity;const d=Math.sqrt(4*P/(Math.PI*Et))*1000;return Math.max(0,(d-d0)/div);}
+  const rH=rd(Elim),rD=rd(25),rG=rd(1);
+  const zones=[
+    {c:'var(--red)',l:'Augengefährdung (Scanning, Regel 2)',s:'VERBOTEN',sc:'var(--red)',r:`0 – ${rH.toFixed(1)} m`,e:`E_lim=${Elim.toFixed(1)} W/m²`},
+    {c:'var(--amber)',l:'Temp. Blendung / Dazzle',s:'KRITISCH',sc:'var(--amber)',r:`${rH.toFixed(1)} – ${rD.toFixed(1)} m`,e:'E ≥ 25 W/m²'},
+    {c:'#a78bfa',l:'Visuelle Störung / Glare',s:'ABLENKEND',sc:'#a78bfa',r:`${rD.toFixed(1)} – ${rG.toFixed(1)} m`,e:'E ≥ 1 W/m²'},
+    {c:'var(--green)',l:'Sicherheitsbereich',s:'SICHER',sc:'var(--green)',r:`> ${rG.toFixed(1)} m`,e:'E < 1 W/m²'},
+  ];
+  $('dz_zones').innerHTML=zones.map(z=>`<div class="zone-r"><div class="zone-dot" style="background:${z.c}"></div><div class="zone-lbl">${z.l}<small>${z.e}</small></div><div class="zone-range">${z.r}</div><div class="zone-st" style="color:${z.sc}">${z.s}</div></div>`).join('');
+  $('dz_log').innerHTML=`<div class="ml-f">E_lim = H_EGW(0,25s) / (N×t_p)</div>
+<div class="ml-r"><span class="ml-k">N=${N}, t_p=${fmtT(tp)}</span><span class="ml-v">E_lim=${He2.toFixed(4)}/(${N}×…)=${Elim.toFixed(2)} W/m²</span></div>
+<div class="ml-r"><span class="ml-k">Gefahrenabstand</span><span class="ml-v">${rH.toFixed(2)} m</span></div>
+<div class="ml-r"><span class="ml-k">Dazzle-Abstand (25 W/m²)</span><span class="ml-v">${rD.toFixed(2)} m</span></div>
+<div class="ml-r"><span class="ml-k">Glare-Abstand (1 W/m²)</span><span class="ml-v">${rG.toFixed(2)} m</span></div>`;
+  $('dz_res').classList.remove('hidden');
+  sessionStorage.setItem('daz_res_html', $('dz_res').outerHTML);
+}
+
+// ── DIVERGENCE ──
+function calcDivMeas(){
+  const r1=+$('dv_r1').value,d1=+$('dv_d1').value,r2=+$('dv_r2').value,d2=+$('dv_d2').value;
+  if(r2<=r1){alert('r₂ muss größer als r₁ sein.');return;}
+  if(d2<=d1){alert('d₂ sollte größer als d₁ sein. Bitte Werte prüfen.');return;}
+  const phi=(d2-d1)/(r2-r1),d0=d1-phi*r1;
+  $('dv_phi').textContent=phi.toFixed(3);$('dv_d0').textContent=d0>0?d0.toFixed(3):'—';
+  $('dv_log').innerHTML=`<div class="ml-f">φ = (d₂−d₁)/(r₂−r₁)</div>
+<div class="ml-r"><span class="ml-k">φ=(${d2}−${d1})/(${r2}−${r1})</span><span class="ml-v">${phi.toFixed(4)} mrad</span></div>
+<div class="ml-f">d₀ = d₁ − φ × r₁</div>
+<div class="ml-r"><span class="ml-k">d₀=${d1}−${phi.toFixed(4)}×${r1}</span><span class="ml-v">${d0.toFixed(3)} mm</span></div>`;
+  $('dv_res').classList.remove('hidden');
+  sessionStorage.setItem('div_res_html', $('dv_res').outerHTML);
+}
+
+// ── SAVE / LOAD (localStorage) ──
+function getSaves(){try{return JSON.parse(localStorage.getItem('laser_saves')||'[]');}catch{return[];}}
+function putSaves(arr){localStorage.setItem('laser_saves',JSON.stringify(arr));}
+
+function updateBadge(){
+  const n=getSaves().length;
+  $('save-count').textContent=n;
+  $('save-count').style.display=n>0?'inline':'none';
+}
+
+function saveMZB(){
+  if(!lastMZBResult){alert('Erst eine Berechnung durchführen.');return;}
+  const name=prompt('Name für diese Berechnung:',`${lastMZBResult.preset} @ ${lastMZBResult.dist}m – ${new Date().toLocaleDateString('de-DE')}`);
+  if(!name)return;
+  const saves=getSaves();
+  saves.unshift({id:Date.now(),name,result:lastMZBResult});
+  if(saves.length>50)saves.pop();
+  putSaves(saves);updateBadge();
+  alert('✓ Gespeichert!');
+}
+
+function renderSaves(){
+  const saves=getSaves();
+  const list=$('saves-list');
+  $('save-detail').classList.add('hidden');
+  if(!saves.length){
+    list.innerHTML=`<div class="empty-state"><div>💾</div><p>Noch keine Berechnungen gespeichert.<br>Führe eine MZB-Analyse durch und klicke auf <strong>Speichern</strong>.</p></div>`;
+    return;
+  }
+  list.innerHTML=saves.map((s,i)=>{
+    const r=s.result;
+    const col=r.safe?'var(--green)':'var(--red)';
+    return `<div class="save-item" onclick="showSaveDetail(${i})">
+      <div class="save-item-dot" style="background:${col}"></div>
+      <div class="save-item-info">
+        <div class="save-item-title">${s.name}</div>
+        <div class="save-item-sub">${new Date(s.ts||s.id).toLocaleString('de-DE')} · Regel ${r.bind} maßgeblich</div>
+      </div>
+      <div class="save-item-pct" style="color:${col}">${(r.rmax*100).toFixed(1)}%</div>
+      <button class="save-del" onclick="event.stopPropagation();deleteSave(${i})" title="Löschen">🗑</button>
+    </div>`;
+  }).join('');
+  updateBadge();
+}
+
+function showSaveDetail(idx){
+  const s=getSaves()[idx];if(!s)return;
+  $('save-detail-title').textContent=s.name;
+  $('save-detail-log').innerHTML=s.result.logHtml||'<em>Kein Rechenweg gespeichert.</em>';
+  $('save-detail').classList.remove('hidden');
+  $('save-detail').scrollIntoView({behavior:'smooth',block:'start'});
+  window._exportDetailIdx=idx;
+}
+
+function exportSaved(){
+  const idx=window._exportDetailIdx;
+  if(idx===undefined)return;
+  const s=getSaves()[idx];
+  if(!s)return;
+  lastMZBResult=s.result;
+  exportMZB(s.name);
+}
+
+function deleteSave(idx){
+  if(!confirm('Berechnung löschen?'))return;
+  const saves=getSaves();saves.splice(idx,1);putSaves(saves);renderSaves();
+}
+
+// ── EXPORT ──
+let exportTitle='';
+
+function exportMZB(title){
+  if(!lastMZBResult){alert('Erst eine MZB-Analyse durchführen.');return;}
+  const r=lastMZBResult;
+  exportTitle=title||r.preset;
+  const now=new Date().toLocaleString('de-DE');
+  const text=
+`================================================================================
+  LASERSCHUTZ-BERECHNUNGSPROTOKOLL
+  Showlaser MZB-Analyse nach TROS Laserstrahlung 2021
+================================================================================
+Erstellt:         ${now}
+Gerät / Preset:   ${r.preset}
+Modus:            ${r.mzbMode==='scan'?`Scanning ${r.freq} Hz, Kreis Ø${r.diam} m`:'Stillstand (Fehlerfall)'}
+
+────────────────────────────────────────────────────────────────────────────────
+  EINGABEPARAMETER
+────────────────────────────────────────────────────────────────────────────────
+Gesamtleistung (orig.):    ${r.P_full_mW} mW
+Dimmfaktor:                ${r.dim} %
+Leistung (für Berechnung): ${r.P_mW} mW = ${(+r.P_mW/1000).toFixed(4)} W
+Basis-Divergenz φ₀:        ${r.div0} mrad
+Vorsatzlinse:              ${r.diop} dpt${r.diop!==0?' (f = '+(Math.abs(1000/r.diop).toFixed(0))+' mm)':''}
+Effektive Divergenz φ_eff: ${r.divE.toFixed(3)} mrad
+Strahldurchmesser d₀:      ${r.d0} mm
+Abstand Publikum r:        ${r.dist} m
+
+────────────────────────────────────────────────────────────────────────────────
+  STRAHLGEOMETRIE
+────────────────────────────────────────────────────────────────────────────────
+Strahldurchmesser @ ${r.dist} m:  d(r) = ${r.d0} + ${r.dist}×${r.divE.toFixed(3)} = ${r.dBeam.toFixed(3)} mm
+Berechnungsblende (max[d,7mm]):   ${r.dEff.toFixed(3)} mm
+Bestrahlungsfläche A:             ${r.A ? r.A.toExponential(4) : (Math.PI*Math.pow(r.dEff/2/1000,2)).toExponential(4)} m²
+Peak-Bestrahlungsstärke E:        ${r.E.toExponential(4)} W/m²
+
+────────────────────────────────────────────────────────────────────────────────
+  ZEITBASIS
+────────────────────────────────────────────────────────────────────────────────
+${r.mzbMode==='scan'?
+`Kreisumfang U = π×${r.diam} = ${(Math.PI*r.diam).toFixed(4)} m
+Bahngeschwindigkeit v = U×f = ${r.v?r.v.toFixed(3):'—'} m/s
+Einzelimpuls-Dauer t_p = 7mm/v = ${fmtT(r.tp)}
+Impulse N in 0,25 s = ⌊0,25×${r.freq}⌋ = ${r.N}`
+:`Modus: Stillstand (Lidschlussreflex)
+Expositionszeit: t = 0,25 s`}
+
+────────────────────────────────────────────────────────────────────────────────
+  MZB-GRENZWERTE (Tab. A4.4, 400–700 nm, C_E = 1)
+────────────────────────────────────────────────────────────────────────────────
+H_EGW(t) = 18 × t^0,75 [J/m²]  für t ≥ 18 µs
+H_EGW(${fmtT(r.tp)}):   ${r.He1.toExponential(4)} J/m²${r.tp<T1?'  ← Untergrenze (t < 18 µs)':''}
+H_EGW(0,25 s):           ${r.He2.toFixed(4)} J/m²
+E_EGW(0,25 s):           ${r.Ee2.toFixed(3)} W/m²
+
+────────────────────────────────────────────────────────────────────────────────
+  DREI-REGELN FÜR IMPULSFOLGEN (Tab. A4.7)
+  Alle drei Regeln müssen eingehalten werden. Maßgeblich ist die restriktivste.
+────────────────────────────────────────────────────────────────────────────────
+Regel 1 – Einzelimpuls (H₁ ≤ H_EGW(t_p)):
+  H₁ = E × t_p = ${r.H1.toExponential(4)} J/m²
+  H_EGW(${fmtT(r.tp)}) = ${r.He1.toExponential(4)} J/m²
+  Auslastung: ${(r.r1*100).toFixed(2)} %  ${r.r1<=1?'✓ EINGEHALTEN':'✗ ÜBERSCHRITTEN'}
+
+Regel 2 – Impulsgruppe in T_obs = 0,25 s (N×H₁ ≤ H_EGW(0,25 s)):
+  H_ges = ${r.N} × ${r.H1.toExponential(3)} = ${r.Hs.toExponential(4)} J/m²
+  H_EGW(0,25 s) = ${r.He2.toFixed(4)} J/m²
+  Auslastung: ${(r.r2*100).toFixed(2)} %  ${r.r2<=1?'✓ EINGEHALTEN':'✗ ÜBERSCHRITTEN'}
+
+Regel 3 – Mittlere Bestrahlungsstärke (E_mean ≤ E_EGW(0,25 s)):
+${r.mzbMode==='scan'?
+`  DC = t_p × f = ${r.DC.toFixed(6)} (${(r.DC*100).toFixed(4)} %)
+  E_mean = E × DC = ${r.Em.toExponential(4)} W/m²
+  E_EGW(0,25 s) = ${r.Ee2.toFixed(3)} W/m²
+  Auslastung: ${(r.r3*100).toFixed(2)} %  ${r.r3<=1?'✓ EINGEHALTEN':'✗ ÜBERSCHRITTEN'}`
+:`  Stillstand: DC = 100 %, Regel 3 = Regel 2`}
+
+────────────────────────────────────────────────────────────────────────────────
+  GESAMTBEWERTUNG
+────────────────────────────────────────────────────────────────────────────────
+Maßgeblichste Regel:  Regel ${r.bind} (${(r.rmax*100).toFixed(1)} %)
+Ergebnis:             ${r.safe?'✓ SICHER – Alle TROS-Grenzwerte eingehalten':'✗ GRENZWERTÜBERSCHREITUNG – Schutzmaßnahmen erforderlich!'}
+
+================================================================================
+  RECHTLICHER HINWEIS
+================================================================================
+Diese Berechnung wurde mit dem Showlaser Sicherheitsrechner (Orientierungshilfe)
+erstellt. Sie basiert auf vereinfachten Annahmen (idealer Gaußstrahl, C_E=1,
+achsenparallele Projektion) und ersetzt NICHT die verbindliche Gefährdungs-
+beurteilung durch einen qualifizierten Laserschutzbeauftragten (LSB) gemäß OStrV.
+Grundlage: TROS Laserstrahlung (Ausgabe 2018, Änd. 2021) / IEC 60825-1:2014.
+================================================================================`;
+
+  $('export-text').textContent=text;
+  $('export-modal').classList.remove('hidden');
+}
+
+function closeExport(){$('export-modal').classList.add('hidden');}
+
+function copyExport(){
+  const text=$('export-text').textContent;
+  navigator.clipboard.writeText(text).then(()=>alert('✓ In Zwischenablage kopiert!')).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);alert('✓ Kopiert!');
+  });
+}
+
+function downloadExport(){
+  const text=$('export-text').textContent;
+  const a=document.createElement('a');
+  a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);
+  a.download=`Laserschutz_${(exportTitle||'Berechnung').replace(/[^a-zA-Z0-9]/g,'_')}_${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+}
+
+function printExport(){
+  const text=$('export-text').textContent;
+  const w=window.open('','_blank');
+  w.document.write(`<html><head><title>Laserschutz-Berechnung</title><style>body{font-family:'Courier New',monospace;font-size:11px;line-height:1.6;padding:20px;white-space:pre-wrap}</style></head><body>${text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</body></html>`);
+  w.document.close();w.print();
+}
+
+// ── INIT ──
+document.querySelectorAll('.chk').forEach(c=>c.addEventListener('change',liveUpdate));
+updateBadge();
+liveUpdate();
+
+// Restore session results
+(function restoreSession(){
+  // MZB
+  const mzbHtml = sessionStorage.getItem('mzb_res_html');
+  if(mzbHtml){
+    const tmp = document.createElement('div');
+    tmp.innerHTML = mzbHtml;
+    const restored = tmp.firstElementChild;
+    if(restored){
+      $('mzb_res').replaceWith(restored);
+      // Re-wire save/export buttons (they reference inline onclick, so they still work)
+    }
+    // Restore result object for export/save
+    try{
+      const obj = sessionStorage.getItem('mzb_result_obj');
+      if(obj) lastMZBResult = JSON.parse(obj);
+    }catch(e){}
+  }
+  // NOHD
+  const nhdHtml = sessionStorage.getItem('nohd_res_html');
+  if(nhdHtml){
+    const tmp = document.createElement('div'); tmp.innerHTML = nhdHtml;
+    const r = tmp.firstElementChild; if(r) $('nh_res').replaceWith(r);
+  }
+  // Dazzle
+  const dazHtml = sessionStorage.getItem('daz_res_html');
+  if(dazHtml){
+    const tmp = document.createElement('div'); tmp.innerHTML = dazHtml;
+    const r = tmp.firstElementChild; if(r) $('dz_res').replaceWith(r);
+  }
+  // Divergence
+  const divHtml = sessionStorage.getItem('div_res_html');
+  if(divHtml){
+    const tmp = document.createElement('div'); tmp.innerHTML = divHtml;
+    const r = tmp.firstElementChild; if(r) $('dv_res').replaceWith(r);
+  }
+})();
+</script>
+
+<!-- PWA Service Worker -->
+<script>
+if('serviceWorker' in navigator){
+  const sw=`const C='lc-v1';self.addEventListener('install',e=>{self.skipWaiting();});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim();});self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});`;
+  const b=new Blob([sw],{type:'application/javascript'});
+  const u=URL.createObjectURL(b);
+  navigator.serviceWorker.register(u).then(()=>URL.revokeObjectURL(u)).catch(()=>URL.revokeObjectURL(u));
+}
+let dp;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;});
+</script>
+
+</body>
+</html>
