@@ -14,7 +14,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0a0a0a;--s1:#111;--s2:#191919;--s3:#222;
+  --bg:#0a0a0a;--s1:#111;--s2:#191919;
   --b1:#1e1e1e;--b2:#2a2a2a;--b3:#333;
   --t1:#e4e4e4;--t2:#888;--t3:#555;
   --green:#4ade80;--green2:#22c55e;
@@ -86,7 +86,6 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
 /* ── GRID ── */
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
-.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
 
 /* ── FIELDS ── */
 .f{margin-bottom:11px}
@@ -177,6 +176,59 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
 .divider{height:1px;background:var(--b1);margin:13px 0}
 .hidden{display:none!important}
 
+/* ── DIP SWITCH ── */
+.dip-board{display:inline-flex;background:#1a1a2e;border:2px solid #333;border-radius:6px;padding:10px 8px 6px;gap:0;position:relative}
+.dip-col{display:flex;flex-direction:column;align-items:center;gap:2px;width:28px}
+.dip-sw{width:14px;height:32px;background:#2a2a3e;border-radius:3px;position:relative;cursor:pointer;border:1px solid #444}
+.dip-sw::after{content:'';position:absolute;left:1px;right:1px;height:14px;background:#888;border-radius:2px;transition:top .15s;top:15px}
+.dip-sw.on::after{top:1px;background:var(--green)}
+.dip-lbl{font-size:.58rem;color:#777;font-family:var(--mono);margin-top:1px}
+.dip-board-label{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:.52rem;color:#555;text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono);white-space:nowrap}
+.dip-val{font-size:.56rem;color:var(--green);font-family:var(--mono);margin-top:1px;font-weight:500}
+.dmx-common{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dmx-chip{background:var(--s2);border:1px solid var(--b2);border-radius:4px;padding:5px 10px;font-size:.72rem;font-family:var(--mono);cursor:pointer;transition:.12s;color:var(--t2)}
+.dmx-chip:hover{border-color:var(--green);color:var(--t1)}
+
+/* ── QUICK-DIMM TABLE ── */
+.qdim-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.qdim-table th{font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);padding:6px 8px;text-align:left;border-bottom:1px solid var(--b2);font-weight:600}
+.qdim-table td{padding:7px 8px;border-bottom:1px solid var(--b1);font-family:var(--mono);font-size:.78rem}
+.qdim-table tr:hover{background:var(--s2)}
+.qdim-safe{color:var(--green)}
+.qdim-warn{color:var(--amber)}
+.qdim-danger{color:var(--red)}
+.qdim-bar{height:3px;background:var(--s2);border-radius:2px;margin-top:3px;min-width:60px}
+.qdim-bar-fill{height:100%;border-radius:2px;transition:width .3s}
+
+/* ── CHECKLIST ── */
+.cl-item{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--b1);font-size:.78rem;color:var(--t2);line-height:1.6;cursor:pointer;transition:.12s}
+.cl-item:last-child{border-bottom:none}
+.cl-item:hover{color:var(--t1)}
+.cl-item:has(.chk:checked){color:var(--green)}
+.cl-counter{color:var(--t3)}
+
+/* ── POWER CALC ── */
+.pwr-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--b1)}
+.pwr-row:last-child{border-bottom:none}
+.pwr-name{flex:1;font-size:.78rem;min-width:0}
+.pwr-name input{width:100%;background:transparent;border:none;color:var(--t1);font-family:var(--sans);font-size:.78rem;padding:2px 0}
+.pwr-name input:focus{outline:none;border-bottom:1px solid var(--green)}
+.pwr-w{width:62px}
+.pwr-w input{width:100%;background:var(--s2);border:1px solid var(--b2);color:var(--t1);padding:5px 7px;border-radius:4px;font-family:var(--mono);font-size:.78rem;text-align:right}
+.pwr-qty{width:40px}
+.pwr-qty input{width:100%;background:var(--s2);border:1px solid var(--b2);color:var(--t1);padding:5px 7px;border-radius:4px;font-family:var(--mono);font-size:.78rem;text-align:center}
+.pwr-pk{width:44px}
+.pwr-pk input{width:100%;background:var(--s2);border:1px solid var(--b2);color:var(--amber);padding:5px 7px;border-radius:4px;font-family:var(--mono);font-size:.78rem;text-align:center}
+.pwr-del{background:transparent;border:none;color:var(--t3);cursor:pointer;font-size:.8rem;padding:2px 4px}
+.pwr-del:hover{color:var(--red)}
+
+/* ── DEVICE DB ── */
+.dev-item{background:var(--s2);border:1px solid var(--b1);border-radius:6px;padding:11px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.dev-item-info{flex:1;min-width:0}
+.dev-item-title{font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev-item-sub{font-size:.66rem;color:var(--t3);font-family:var(--mono);margin-top:2px}
+.dev-item-actions{display:flex;gap:4px;flex-shrink:0}
+
 /* ── SAVED CALCS ── */
 .save-item{background:var(--s1);border:1px solid var(--b1);border-radius:6px;padding:13px 14px;margin-bottom:9px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.12s}
 .save-item:hover{border-color:var(--b3)}
@@ -224,12 +276,14 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
   .footer{margin-left:0;padding-bottom:calc(var(--bh) + 20px + env(safe-area-inset-bottom))}
   .bottom-nav{display:block}
   .page{padding:16px 14px 80px}
-  .g2,.g3,.g4,.rule-grid{grid-template-columns:1fr}
+  .g2,.g3,.rule-grid{grid-template-columns:1fr}
   .ml-k{min-width:140px}
   .ml{font-size:.68rem;padding:12px}
   .card-body{padding:12px}
   .bignum{font-size:1.3rem}
   .export-inner{max-height:95vh}
+  .bnav-more{display:flex;justify-content:space-around;padding:6px 0;border-top:1px solid var(--b1);background:var(--s2)}
+  .bnav-more.hidden{display:none}
 }
 @media(max-width:400px){
   .page{padding:12px 10px 72px}
@@ -248,7 +302,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
     <p><strong>Haftungsausschluss:</strong> Der Ersteller übernimmt keinerlei Haftung für Richtigkeit, Vollständigkeit oder Aktualität. Für Personen- oder Sachschäden wird ausdrücklich keine Haftung übernommen. Nutzung auf eigene Verantwortung.</p>
     <p><strong>Vereinfachungen:</strong> Idealer Gaußstrahl, C_E = 1, gleichmäßige Scangeschwindigkeit, keine Scan-Umkehrpunkte, achsenparallele Projektion. Gilt nur für Kreisfiguren ohne Ecken oder Haltepunkte im Publikumsbereich.</p>
     <p><strong>KI-Hinweis:</strong> Dieses Tool wurde mit Unterstützung von KI (Claude, Anthropic) entwickelt.</p>
-    <button class="disc-accept" onclick="document.getElementById('disc').style.display='none'">Verstanden – Ich akzeptiere die Bedingungen</button>
+    <button class="disc-accept" onclick="localStorage.setItem('disc_accepted','1');document.getElementById('disc').style.display='none'">Verstanden – Ich akzeptiere die Bedingungen</button>
   </div>
 </div>
 
@@ -281,7 +335,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
         <div class="brand-led"></div>
         <div>
           <div class="brand-title">MZB-Rechner Showlaser</div>
-          <div class="brand-ver">TROS 2021 · IEC 60825-1 · v5.0</div>
+          <div class="brand-ver">TROS 2021 · IEC 60825-1 · v7.0</div>
         </div>
       </div>
     </div>
@@ -292,10 +346,20 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
     <button class="nav-item" onclick="nav('dazzle',this)"><span class="nav-icon">💡</span>Blendeffekt-Zonen</button>
     <button class="nav-item" onclick="nav('divmeas',this)"><span class="nav-icon">📐</span>Divergenz messen</button>
 
+    <div class="nav-section">Werkzeuge</div>
+    <button class="nav-item" onclick="nav('quickdim',this)"><span class="nav-icon">📊</span>Quick-Dimm-Tabelle</button>
+    <button class="nav-item" onclick="nav('dmxdip',this)"><span class="nav-icon">🎚</span>DMX → DIP-Schalter</button>
+    <button class="nav-item" onclick="nav('audience',this)"><span class="nav-icon">👥</span>Audience Scanning</button>
+    <button class="nav-item" onclick="nav('power',this)"><span class="nav-icon">🔌</span>Stromverbrauch</button>
+
+    <div class="nav-section">Verwaltung</div>
+    <button class="nav-item" onclick="nav('devices',this)"><span class="nav-icon">📦</span>Geräte-Datenbank</button>
+
     <div class="nav-section">Verwaltung</div>
     <button class="nav-item" onclick="nav('saved',this)" id="nav-saved"><span class="nav-icon">💾</span>Gespeicherte Berechnungen<span class="nav-badge" id="save-count">0</span></button>
 
     <div class="nav-section">Referenz</div>
+    <button class="nav-item" onclick="nav('checklist',this)"><span class="nav-icon">✅</span>LSB-Checkliste</button>
     <button class="nav-item" onclick="nav('info',this)"><span class="nav-icon">📚</span>Grundlagen &amp; Normen</button>
 
     <div class="sidebar-footer">
@@ -501,6 +565,21 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
           <div class="divider"></div>
           <div id="nh_zones"></div>
           <div class="divider"></div>
+          <svg viewBox="0 0 500 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:var(--bg);border:1px solid var(--b1);border-radius:5px;padding:8px;margin-bottom:10px">
+            <rect x="10" y="32" width="28" height="16" rx="3" fill="#191919" stroke="#2a2a2a"/>
+            <text x="24" y="43" font-size="5" fill="#555" text-anchor="middle" font-family="sans-serif">LASER</text>
+            <polygon points="38,39 260,18 260,62" fill="rgba(239,68,68,.07)"/>
+            <line x1="38" y1="40" x2="260" y2="20" stroke="#ef4444" stroke-width=".7" stroke-dasharray="3,3" opacity=".5"/>
+            <line x1="38" y1="40" x2="260" y2="60" stroke="#ef4444" stroke-width=".7" stroke-dasharray="3,3" opacity=".5"/>
+            <polygon points="260,18 490,12 490,68 260,62" fill="rgba(74,222,128,.04)"/>
+            <line x1="260" y1="12" x2="260" y2="75" stroke="#ef4444" stroke-width="1.5" opacity=".6"/>
+            <circle cx="260" cy="75" r="2" fill="#ef4444"/>
+            <text x="260" y="88" font-size="7" fill="#ef4444" text-anchor="middle" font-family="sans-serif">NOHD</text>
+            <text x="140" y="46" font-size="7" fill="#ef4444" text-anchor="middle" font-family="sans-serif" opacity=".7">Gefährdung</text>
+            <text x="375" y="44" font-size="7" fill="#4ade80" text-anchor="middle" font-family="sans-serif" opacity=".7">Sicher</text>
+            <line x1="38" y1="75" x2="490" y2="75" stroke="#333" stroke-width=".5"/>
+            <text x="38" y="88" font-size="6" fill="#555" font-family="sans-serif">0 m</text>
+          </svg>
           <div class="ml" id="nh_log"></div>
         </div></div>
       </div>
@@ -527,9 +606,10 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
             <div class="f"><label>d₀ (mm)</label><input type="number" id="dz_d0" value="4.0" step="0.1"></div>
           </div>
           <div class="g2" style="margin-top:0">
+            <div class="f"><label>Vorsatzlinse (dpt)</label><input type="number" id="dz_diop" value="0" step="0.25"><div class="hint">0 = keine Linse</div></div>
             <div class="f"><label>Scan-Frequenz f (Hz)</label><input type="number" id="dz_freq" value="50" step="1" min="1"></div>
-            <div class="f"><label>Kreis-Ø D (m)</label><input type="number" id="dz_diam" value="6.0" step="0.5" min="0.1"></div>
           </div>
+          <div class="f"><label>Kreis-Ø D (m)</label><input type="number" id="dz_diam" value="6.0" step="0.5" min="0.1"></div>
           <button class="btn-primary" onclick="calcDazzle()">▶ Zonen berechnen</button>
         </div></div>
       </div>
@@ -587,6 +667,263 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
           <div class="ibox" style="margin-top:8px">✓ Werte direkt in MZB- oder NOHD-Rechner übernehmen.</div>
         </div></div>
       </div>
+    </div>
+    </div>
+
+    <!-- ══ QUICK-DIMM-TABELLE ══ -->
+    <div class="page" id="pg-quickdim">
+    <div class="page-hd">Quick-Dimm-Tabelle</div>
+    <div class="page-sub">Erzeugt eine Nachschlagtabelle: Für jeden Abstand die maximal zulässige Leistung und der Dimmwert. Ideal für den FOH-Arbeitsplatz.</div>
+    <div class="g2">
+      <div>
+        <div class="card"><div class="card-hd">Laser-Parameter</div><div class="card-body">
+          <div class="f"><label>Geräte-Preset</label>
+            <select id="qd_pre" onchange="applyPre('qd')">
+              <option value="custom">Benutzerdefiniert</option>
+              <option value="ds1000">DS-1000RGB MK3</option><option value="ds2000">DS-2000RGB MK4</option>
+              <option value="ds3000" selected>DS-3000RGB MK5</option><option value="ds4000">DS-4000RGB MK4</option>
+              <option value="ds6000">DS-6000RGB MK4</option>
+            </select>
+          </div>
+          <div class="f"><label>Gesamtleistung P (mW)</label><input type="number" id="qd_p" value="3500" min="1" step="50"></div>
+          <div class="g2" style="margin-top:0">
+            <div class="f"><label>Divergenz φ (mrad)</label><input type="number" id="qd_div" value="1.0" step="0.1" min="0.05"></div>
+            <div class="f"><label>d₀ (mm)</label><input type="number" id="qd_d0" value="4.0" step="0.1"></div>
+          </div>
+          <div class="g2" style="margin-top:0">
+            <div class="f"><label>Vorsatzlinse (dpt)</label><input type="number" id="qd_diop" value="0" step="0.25"></div>
+            <div class="f"><label>Scan-Frequenz (Hz)</label><input type="number" id="qd_freq" value="50" step="1" min="1"></div>
+          </div>
+          <div class="f"><label>Kreis-Ø D (m)</label><input type="number" id="qd_diam" value="8.0" step="0.5" min="0.1"></div>
+        </div></div>
+        <div class="card"><div class="card-hd">Abstände</div><div class="card-body">
+          <div class="f"><label>Abstände (m), kommagetrennt</label><input type="text" id="qd_dists" value="3, 5, 8, 10, 12, 15, 20, 25, 30" style="font-family:var(--mono)"><div class="hint">z. B. 3, 5, 8, 10, 15, 20, 30</div></div>
+          <button class="btn-primary" onclick="calcQuickDim()">▶ Tabelle erzeugen</button>
+        </div></div>
+      </div>
+      <div id="qd_res" class="hidden">
+        <div class="card"><div class="card-hd">Dimm-Tabelle</div><div class="card-body" style="padding:0;overflow-x:auto">
+          <table class="qdim-table" id="qd_table"></table>
+        </div></div>
+        <div class="ibox" style="margin-top:8px">Scanning-Modus · Maßgeblichste der drei TROS-Regeln bestimmt den zulässigen Wert.</div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ══ DMX → DIP-SCHALTER ══ -->
+    <div class="page" id="pg-dmxdip">
+    <div class="page-hd">DMX → DIP-Schalter</div>
+    <div class="page-sub">DMX-Startadresse in DIP-Schalterstellung umrechnen und umgekehrt. Klicke auf die Schalter oder gib die Adresse ein.</div>
+    <div class="g2">
+      <div>
+        <div class="card"><div class="card-hd">DMX-Adresse</div><div class="card-body">
+          <div class="f"><label>DMX-Startadresse (1–512)</label>
+            <input type="number" id="dmx_addr" value="1" min="1" max="512" step="1" oninput="updateDIP()">
+          </div>
+          <div style="display:flex;justify-content:center;padding:16px 0">
+            <div class="dip-board" id="dip-board"><div class="dip-board-label">DIP SWITCH</div></div>
+          </div>
+          <div style="text-align:center;margin-top:4px">
+            <span style="font-size:.68rem;color:var(--t3)">Binär: </span>
+            <span id="dmx_bin" style="font-family:var(--mono);font-size:.82rem;color:var(--blue)">000000001</span>
+          </div>
+          <div class="divider"></div>
+          <div style="font-size:.68rem;color:var(--t3);margin-bottom:6px">Schnellwahl:</div>
+          <div class="dmx-common" id="dmx-quick"></div>
+          <div class="divider"></div>
+          <div style="font-size:.68rem;color:var(--t3);margin-bottom:6px">Schrittweise durchgehen:</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span style="font-size:.72rem;color:var(--t2)">Schritt:</span>
+            <input type="number" id="dmx_step" value="14" min="1" max="512" step="1" style="width:60px;padding:6px 8px;font-size:.82rem;font-family:var(--mono);background:var(--s2);border:1px solid var(--b2);color:var(--t1);border-radius:4px">
+            <button class="btn-sec" onclick="dmxPrev()" style="flex:0;padding:7px 12px">◀ Zurück</button>
+            <button class="btn-primary" onclick="dmxNext()" style="flex:0;padding:7px 12px;width:auto">Weiter ▶</button>
+          </div>
+          <div class="ibox" style="margin-top:8px">Jeder DIP-Schalter = ein Bit: SW1=1, SW2=2, SW3=4, SW4=8, SW5=16, SW6=32, SW7=64, SW8=128, SW9=256. Adresse = Summe aller ON-Schalter.</div>
+        </div></div>
+      </div>
+      <div>
+        <div class="card"><div class="card-hd">Adress-Übersicht</div><div class="card-body">
+          <div id="dmx_history" style="font-family:var(--mono);font-size:.74rem;color:var(--t2);line-height:2"></div>
+        </div></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ══ AUDIENCE SCANNING ══ -->
+    <div class="page" id="pg-audience">
+    <div class="page-hd">Audience Scanning Planer</div>
+    <div class="page-sub">Berechnet die minimale Montagehöhe und den maximal zulässigen Scanwinkel für Audience-Scanning. Basis: TROS Laserstrahlung, Strahlaustrittshöhe ≥ 2,7 m über Kopfhöhe im Publikumsbereich.</div>
+    <div class="g2">
+      <div>
+        <div class="card"><div class="card-hd">Aufbau-Parameter</div><div class="card-body">
+          <div class="f"><label>Laser-Montagehöhe (m über Boden)</label><input type="number" id="as_mount" value="4.0" step="0.1" min="0.5"><div class="hint">Höhe der Traverse / Rigging-Punkt</div></div>
+          <div class="f"><label>Kopfhöhe Publikum (m)</label><input type="number" id="as_head" value="2.0" step="0.1" min="0.5"><div class="hint">Stehend ≈ 2,0 m · Sitzend ≈ 1,3 m</div></div>
+          <div class="f"><label>Entfernung Laser → Publikum (m)</label><input type="number" id="as_dist" value="8.0" step="0.5" min="0.5"></div>
+          <div class="divider"></div>
+          <div class="f"><label>Gesamtleistung P (mW)</label><input type="number" id="as_p" value="3500" min="1" step="50"></div>
+          <div class="g2" style="margin-top:0">
+            <div class="f"><label>Divergenz φ (mrad)</label><input type="number" id="as_div" value="1.0" step="0.1" min="0.05"></div>
+            <div class="f"><label>d₀ (mm)</label><input type="number" id="as_d0" value="4.0" step="0.1"></div>
+          </div>
+          <div class="g2" style="margin-top:0">
+            <div class="f"><label>Scan-Frequenz (Hz)</label><input type="number" id="as_freq" value="50" step="1" min="1"></div>
+            <div class="f"><label>Kreis-Ø (m)</label><input type="number" id="as_diam" value="6.0" step="0.5" min="0.1"></div>
+          </div>
+          <button class="btn-primary" onclick="calcAudience()">▶ Berechnen</button>
+        </div></div>
+      </div>
+      <div id="as_res" class="hidden">
+        <div id="as_sbar" class="sbar safe"><div><div id="as_slabel" class="sbar-lbl safe">—</div><div id="as_ssub" class="sbar-sub">—</div></div></div>
+        <div class="g3" style="margin-bottom:12px">
+          <div class="stat-cell"><div class="stat-lbl">Freiraum über Köpfen</div><div id="as_clear" class="bignum" style="color:var(--blue)">—</div><div class="bigunit">Meter</div></div>
+          <div class="stat-cell"><div class="stat-lbl">Max. Neigungswinkel</div><div id="as_angle" class="bignum" style="color:var(--amber)">—</div><div class="bigunit">Grad nach unten</div></div>
+          <div class="stat-cell"><div class="stat-lbl">MZB-Auslastung @ Kopfhöhe</div><div id="as_mzb" class="stat-val">—</div></div>
+        </div>
+        <div class="card"><div class="card-hd">Seitenansicht</div><div class="card-body" style="padding:0">
+          <svg id="as_svg" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:var(--bg);border-radius:5px;padding:8px"></svg>
+        </div></div>
+        <div class="card" style="margin-top:10px"><div class="card-hd">Rechenweg</div><div class="card-body" style="padding:0"><div class="ml" id="as_log"></div></div></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ══ STROMVERBRAUCH ══ -->
+    <div class="page" id="pg-power">
+    <div class="page-hd">Stromverbrauchs-Rechner</div>
+    <div class="page-sub">Berechnet den Gesamtstromverbrauch deines Setups und prüft die Absicherung. Berücksichtigt Einschaltströme (Peak) für die Spitzenbelastung.</div>
+    <div class="g2">
+      <div>
+        <div class="card"><div class="card-hd">Geräte hinzufügen</div><div class="card-body">
+          <div style="display:flex;flex-wrap:wrap;gap:5px">
+            <button class="btn-sec" onclick="addPwrDevice('Showlaser 2W',350,1.5)" style="flex:0;padding:6px 10px;font-size:.72rem">Laser 2W</button>
+            <button class="btn-sec" onclick="addPwrDevice('Showlaser 4W',600,1.5)" style="flex:0;padding:6px 10px;font-size:.72rem">Laser 4W</button>
+            <button class="btn-sec" onclick="addPwrDevice('Showlaser 6W',900,1.5)" style="flex:0;padding:6px 10px;font-size:.72rem">Laser 6W</button>
+            <button class="btn-sec" onclick="addPwrDevice('Moving Head Spot',550,3)" style="flex:0;padding:6px 10px;font-size:.72rem">MH Spot</button>
+            <button class="btn-sec" onclick="addPwrDevice('Moving Head Wash',400,3)" style="flex:0;padding:6px 10px;font-size:.72rem">MH Wash</button>
+            <button class="btn-sec" onclick="addPwrDevice('LED-Bar 8×10W',120,1.2)" style="flex:0;padding:6px 10px;font-size:.72rem">LED-Bar</button>
+            <button class="btn-sec" onclick="addPwrDevice('LED-PAR 18×10W',200,1.2)" style="flex:0;padding:6px 10px;font-size:.72rem">LED-PAR</button>
+            <button class="btn-sec" onclick="addPwrDevice('Strobe 1500W',1500,1)" style="flex:0;padding:6px 10px;font-size:.72rem">Strobe</button>
+            <button class="btn-sec" onclick="addPwrDevice('Hazer (Heizung)',1500,5)" style="flex:0;padding:6px 10px;font-size:.72rem">Hazer</button>
+            <button class="btn-sec" onclick="addPwrDevice('Fazer 800W',800,4)" style="flex:0;padding:6px 10px;font-size:.72rem">Fazer</button>
+            <button class="btn-sec" onclick="addPwrDevice('DMX-Controller',50,1)" style="flex:0;padding:6px 10px;font-size:.72rem">Controller</button>
+            <button class="btn-sec" onclick="addPwrDevice('Sonstiges',100,1)" style="flex:0;padding:6px 10px;font-size:.72rem">+ Sonstiges</button>
+          </div>
+        </div></div>
+        <div class="card"><div class="card-hd">Geräteliste</div><div class="card-body">
+          <div style="display:flex;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--b1);margin-bottom:4px;font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);font-weight:600">
+            <span style="flex:1">Gerät</span><span style="width:62px;text-align:right">Watt</span><span style="width:36px;text-align:center">Anz.</span><span style="width:44px;text-align:right">Peak</span><span style="width:20px"></span>
+          </div>
+          <div id="pwr-devices"></div>
+          <div class="ibox" style="margin-top:8px"><strong>Peak-Faktor:</strong> Einschaltstrom-Verhältnis zum Dauerstrom. Hazer/Fazer haben hohe Anlaufströme durch Heizpumpen (~4–5×). Moving Heads durch Schrittmotoren (~3×). Laser und LED sind moderat (~1,2–1,5×).</div>
+        </div></div>
+      </div>
+      <div>
+        <div class="card"><div class="card-hd">Absicherung</div><div class="card-body">
+          <div class="g2">
+            <div class="f"><label>Netzspannung (V)</label><input type="number" id="pwr_v" value="230" step="1"></div>
+            <div class="f"><label>Sicherung (A)</label><input type="number" id="pwr_fuse" value="16" step="1"></div>
+          </div>
+          <div class="f"><label>Anzahl Phasen</label>
+            <select id="pwr_ph"><option value="1">1 Phase (230V)</option><option value="3">3 Phasen (CEE 16A)</option><option value="3-32">3 Phasen (CEE 32A)</option></select>
+          </div>
+          <button class="btn-primary" onclick="calcPower()">▶ Berechnen</button>
+        </div></div>
+        <div id="pwr_res" class="hidden">
+          <div id="pwr_sbar" class="sbar safe"><div><div id="pwr_slabel" class="sbar-lbl safe">—</div><div id="pwr_ssub" class="sbar-sub">—</div></div></div>
+          <div class="g2" style="margin-bottom:10px">
+            <div class="stat-cell"><div class="stat-lbl">Gesamtleistung</div><div id="pwr_total" class="bignum">—</div><div class="bigunit">Watt</div></div>
+            <div class="stat-cell"><div class="stat-lbl">Dauerstrom (pro Phase)</div><div id="pwr_amps" class="bignum">—</div><div class="bigunit">Ampere</div></div>
+          </div>
+          <div class="g2">
+            <div class="stat-cell"><div class="stat-lbl">Spitzenlast (Peak)</div><div id="pwr_peak" class="bignum" style="color:var(--amber)">—</div><div class="bigunit">Watt</div></div>
+            <div class="stat-cell"><div class="stat-lbl">Peak-Strom (pro Phase)</div><div id="pwr_peak_a" class="bignum" style="color:var(--amber)">—</div><div class="bigunit">Ampere</div></div>
+          </div>
+          <div class="ibox" style="margin-top:10px" id="pwr_hint"></div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ══ GERÄTE-DATENBANK ══ -->
+    <div class="page" id="pg-devices">
+    <div class="page-hd">Geräte-Datenbank</div>
+    <div class="page-sub">Eigene Laser speichern für schnellen Zugriff in allen Rechnern.</div>
+    <div class="g2">
+      <div>
+        <div class="card"><div class="card-hd">Neues Gerät anlegen</div><div class="card-body">
+          <div class="f"><label>Gerätename</label><input type="text" id="dev_name" placeholder="z. B. DS-3000RGB MK5"></div>
+          <div class="g2" style="margin-top:0">
+            <div class="f"><label>Gesamtleistung (mW)</label><input type="number" id="dev_p" value="3500" min="1"></div>
+            <div class="f"><label>Stromverbrauch (W)</label><input type="number" id="dev_w" value="600" min="1"></div>
+          </div>
+          <div class="g2" style="margin-top:0">
+            <div class="f"><label>Divergenz φ (mrad)</label><input type="number" id="dev_div" value="1.0" step="0.1" min="0.05"></div>
+            <div class="f"><label>d₀ (mm)</label><input type="number" id="dev_d0" value="4.0" step="0.1"></div>
+          </div>
+          <div class="g3" style="margin-top:0">
+            <div class="f"><label>Rot (mW)</label><input type="number" id="dev_pr" value="1000"></div>
+            <div class="f"><label>Grün (mW)</label><input type="number" id="dev_pg" value="900"></div>
+            <div class="f"><label>Blau (mW)</label><input type="number" id="dev_pb" value="1600"></div>
+          </div>
+          <div class="f"><label>DMX-Kanäle</label><input type="number" id="dev_ch" value="14" min="1"></div>
+          <button class="btn-primary" onclick="saveDevice()">💾 Gerät speichern</button>
+        </div></div>
+      </div>
+      <div>
+        <div class="card"><div class="card-hd">Gespeicherte Geräte</div><div class="card-body">
+          <div id="dev-list"></div>
+        </div></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ══ LSB-CHECKLISTE ══ -->
+    <div class="page" id="pg-checklist">
+    <div class="page-hd">LSB-Checkliste Showlaser</div>
+    <div class="page-sub">Interaktive Checkliste für den sicheren Betrieb von Showlaser-Systemen. Angelehnt an BGV-B2 / DGUV Vorschrift 11 und BGI 832.</div>
+    <div class="card" style="margin-bottom:12px"><div class="card-hd">Veranstaltungsdaten</div><div class="card-body">
+      <div class="g2">
+        <div class="f"><label>Veranstaltungsname</label><input type="text" id="cl_event" placeholder="z. B. Clubnight XY"></div>
+        <div class="f"><label>Veranstaltungsort</label><input type="text" id="cl_venue" placeholder="z. B. Halle 5, Hamburg"></div>
+      </div>
+      <div class="g2" style="margin-top:0">
+        <div class="f"><label>Datum</label><input type="date" id="cl_date"></div>
+        <div class="f"><label>Verantwortlicher LSB</label><input type="text" id="cl_lsb" placeholder="Name"></div>
+      </div>
+    </div></div>
+
+    <div class="card" style="margin-bottom:12px"><div class="card-hd">1. Technische Sicherheitsmaßnahmen</div><div class="card-body" id="cl-sec1">
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Lasersysteme arbeiten ausschließlich im Continuous Wave (cw) Modus für Publikumsbestrahlung.</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Strahlaustrittshöhe mind. 2,7 m oder ausreichend dimensionierter Laserschutzbereich (MZB im Publikumsbereich eingehalten).</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Not-Aus Schalter vorhanden und vor Veranstaltung auf Funktion geprüft (gem. DIN EN 60825-1, BGI 835, BGI 5007).</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Sicherung gegen unbefugte Benutzung vorhanden (Schlüsselschalter o.ä.). Bei Verlassen: Anlage gesichert.</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Unbeabsichtigtes Inbetriebnehmen ausgeschlossen (Automatik-Funktionen im ILDA-Betrieb deaktiviert).</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Alle Lasersysteme standsicher montiert und gegen Verrücken gesichert.</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Betriebs-Leuchten an den Lasersystemen funktionsfähig.</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Laserschutzbereich definiert und für Publikum unzugänglich / kenntlich gemacht.</label>
+    </div></div>
+
+    <div class="card" style="margin-bottom:12px"><div class="card-hd">2. Konkrete Personengefährdung vermeiden</div><div class="card-body" id="cl-sec2">
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> MZB-Wert im Publikumsbereich wird zu jeder Zeit eingehalten. Strahlen über MZB nur ≥ 2,7 m über Boden (inkl. Bodenerhöhungen).</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Keine fokussierten Single Beams in den Publikumsbereich. Keine Strahlen mit hoher Leistung im Audience-Bereich.</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Safety-Zonen in der Ansteuersoftware definiert (Leistung abgeschwächt für MZB-Einhaltung).</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Alle Personen im Laserschutzbereich haben Fachkunde oder sind vom LSB eingewiesen.</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Spiegelnde / reflektierende Oberflächen abgedeckt oder durch Blackout-Zonen ausgenommen.</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Minderjährigen ist kein Zugang zu Lasersystemen möglich. Minderjährige dürfen den Laserschutzbereich nicht betreten.</label>
+    </div></div>
+
+    <div class="card" style="margin-bottom:12px"><div class="card-hd">3. Sachbeschädigung und Folgeschäden vermeiden</div><div class="card-body" id="cl-sec3">
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Videoprojektoren und Kameras werden von Laserstrahlen nicht getroffen (ggf. Safety-Zonen).</label>
+      <label class="cl-item"><input type="checkbox" class="chk cl-chk"> Bei Klasse-4-Lasern: Keine brennbaren/explosionsgefährlichen Materialien im Laserschutzbereich bestrahlt.</label>
+    </div></div>
+
+    <div class="card" style="margin-bottom:12px"><div class="card-hd">Anmerkungen</div><div class="card-body">
+      <textarea id="cl_notes" placeholder="Besonderheiten, Abweichungen, Zusatzmaßnahmen…" style="width:100%;min-height:80px;background:var(--s2);border:1px solid var(--b2);color:var(--t1);padding:10px;border-radius:5px;font-family:var(--sans);font-size:.82rem;resize:vertical"></textarea>
+    </div></div>
+
+    <div style="display:flex;gap:8px">
+      <div id="cl_status" style="flex:1;font-size:.82rem;font-family:var(--mono);padding:10px 0" class="cl-counter"></div>
+      <button class="btn-primary" onclick="exportChecklist()" style="width:auto;padding:10px 20px">📄 Checkliste exportieren</button>
     </div>
     </div>
 
@@ -659,8 +996,18 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
     <button class="bnav-btn active" id="bn-mzb" onclick="nav('mzb',this,true)"><span class="bnav-icon">⚡</span><span class="bnav-lbl">MZB</span></button>
     <button class="bnav-btn" id="bn-nohd" onclick="nav('nohd',this,true)"><span class="bnav-icon">📏</span><span class="bnav-lbl">NOHD</span></button>
     <button class="bnav-btn" id="bn-dazzle" onclick="nav('dazzle',this,true)"><span class="bnav-icon">💡</span><span class="bnav-lbl">Blend</span></button>
-    <button class="bnav-btn" id="bn-divmeas" onclick="nav('divmeas',this,true)"><span class="bnav-icon">📐</span><span class="bnav-lbl">Div.</span></button>
-    <button class="bnav-btn" id="bn-saved" onclick="nav('saved',this,true)"><span class="bnav-icon">💾</span><span class="bnav-lbl">Saves</span></button>
+    <button class="bnav-btn" id="bn-quickdim" onclick="nav('quickdim',this,true)"><span class="bnav-icon">📊</span><span class="bnav-lbl">Dimm</span></button>
+    <button class="bnav-btn" id="bn-more" onclick="toggleMobileMore()"><span class="bnav-icon">⋯</span><span class="bnav-lbl">Mehr</span></button>
+  </div>
+  <div class="bnav-more hidden" id="bnav-more-menu">
+    <button class="bnav-btn" id="bn-divmeas" onclick="nav('divmeas',this,true);closeMobileMore()"><span class="bnav-icon">📐</span><span class="bnav-lbl">Divergenz</span></button>
+    <button class="bnav-btn" id="bn-dmxdip" onclick="nav('dmxdip',this,true);closeMobileMore()"><span class="bnav-icon">🎚</span><span class="bnav-lbl">DMX/DIP</span></button>
+    <button class="bnav-btn" id="bn-audience" onclick="nav('audience',this,true);closeMobileMore()"><span class="bnav-icon">👥</span><span class="bnav-lbl">Audience</span></button>
+    <button class="bnav-btn" id="bn-power" onclick="nav('power',this,true);closeMobileMore()"><span class="bnav-icon">🔌</span><span class="bnav-lbl">Strom</span></button>
+    <button class="bnav-btn" id="bn-devices" onclick="nav('devices',this,true);closeMobileMore()"><span class="bnav-icon">📦</span><span class="bnav-lbl">Geräte</span></button>
+    <button class="bnav-btn" id="bn-saved" onclick="nav('saved',this,true);closeMobileMore()"><span class="bnav-icon">💾</span><span class="bnav-lbl">Saves</span></button>
+    <button class="bnav-btn" id="bn-checklist" onclick="nav('checklist',this,true);closeMobileMore()"><span class="bnav-icon">✅</span><span class="bnav-lbl">Check</span></button>
+    <button class="bnav-btn" id="bn-info" onclick="nav('info',this,true);closeMobileMore()"><span class="bnav-icon">📚</span><span class="bnav-lbl">Info</span></button>
   </div>
 </nav>
 
@@ -700,6 +1047,7 @@ function nav(name, btn, isMobile=false){
     const bn=$('bn-'+name);if(bn)bn.classList.add('active');
   }
   if(name==='saved') renderSaves();
+  if(name==='devices') renderDevices();
 
   // Restore scroll position for this page
   const savedScroll = sessionStorage.getItem('scroll_pg-'+name);
@@ -712,7 +1060,7 @@ function nav(name, btn, isMobile=false){
 
 // ── PRESETS ──
 function applyPre(t){
-  const v=t==='mzb'?$('mzb_pre').value:t==='nohd'?$('nh_pre').value:$('dz_pre').value;
+  const v=t==='mzb'?$('mzb_pre').value:t==='nohd'?$('nh_pre').value:t==='qd'?$('qd_pre').value:$('dz_pre').value;
   if(v==='custom')return;
   const p=PRE[v];if(!p)return;
   if(t==='mzb'){
@@ -721,6 +1069,7 @@ function applyPre(t){
     $('m_ur').checked=$('m_ug').checked=$('m_ub').checked=true;
     liveUpdate();
   }else if(t==='nohd'){$('nh_p').value=p.p;$('nh_div').value=p.div;$('nh_d0').value=p.d0;}
+  else if(t==='qd'){$('qd_p').value=p.p;$('qd_div').value=p.div;$('qd_d0').value=p.d0;}
   else{$('dz_p').value=p.p;$('dz_div').value=p.div;$('dz_d0').value=p.d0;}
 }
 
@@ -731,7 +1080,7 @@ function syncLens(src){
     $('m_fl').value=d!==0?(1000/d).toFixed(0):'';
   }else{
     const f=+$('m_fl').value;
-    $('m_diop').value=f>0?(1000/f).toFixed(3):'0';
+    $('m_diop').value=f!==0?(1000/f).toFixed(3):'0';
   }
   liveUpdate();
 }
@@ -767,7 +1116,7 @@ function rcol(r){return r>1?'var(--red)':r>.75?'var(--amber)':'var(--green)';}
 function computeRmax(PW,divE,d0,dist,mode,freq,diam){
   const dBeam=d0+dist*divE,dEff=Math.max(dBeam,7),A=Math.PI*Math.pow(dEff/2/1000,2),E=PW/A;
   let tp,N;
-  if(mode==='scan'){const v=Math.PI*diam*freq;const dEff_cr=Math.max(d0+dist*divE,7);tp=dEff_cr/1000/v;N=Math.floor(.25*freq);}
+  if(mode==='scan'){const v=Math.PI*diam*freq;tp=dEff/1000/v;N=Math.floor(.25*freq);}
   else{tp=.25;N=1;}
   const H1=E*tp,r1=H1/Hegw(tp);
   const r2=N*H1/Hegw(.25);
@@ -780,7 +1129,7 @@ function calcMZB(){
   const d0=+$('m_d0').value,div0=+$('m_div').value,diop=+$('m_diop').value||0;
   const dist=mzbMode==='scan'?+$('m_dist').value:+$('m_distS').value;
   const freq=+$('m_freq').value,diam=+$('m_diam').value,dim=+$('m_dim').value||100;
-  const divE=Math.max(.05,div0-(d0/2)*diop),delta=(d0/2)*diop;
+  const divE=Math.max(.05,div0-(d0/2)*diop);
   let pr=0,pg=0,pb=0;
   if($('m_ur').checked)pr=+$('m_pr').value||0;
   if($('m_ug').checked)pg=+$('m_pg').value||0;
@@ -877,7 +1226,7 @@ function calcMZB(){
     preset:$('mzb_pre').options[$('mzb_pre').selectedIndex].text,
     mzbMode,dist,freq,diam,dim,d0,div0,diop,divE,
     P_full_mW:(P_full*1000).toFixed(0),P_mW:(P*1000).toFixed(0),
-    dBeam,dEff,E,tp,N,v,H1,He1,r1,Hs,He2,r2,Ee2,DC,Em,r3,rmax,bind,
+    dBeam,dEff,A,E,tp,N,v,H1,He1,r1,Hs,He2,r2,Ee2,DC,Em,r3,rmax,bind,
     logHtml,safe:rmax<=1
   };
 
@@ -901,6 +1250,7 @@ function calcNOHD(){
     bino>1?`<div class="zone-r"><div class="zone-dot" style="background:var(--amber)"></div><div class="zone-lbl">ENOHD (${bino}× Fernglas)</div><div class="zone-range">0 – ${ENOHD.toFixed(1)} m</div><div class="zone-st" style="color:var(--amber)">MIT OPTIK</div></div>`:'',
     `<div class="zone-r"><div class="zone-dot" style="background:var(--green)"></div><div class="zone-lbl">Sicherheitsbereich</div><div class="zone-range">&gt; ${NOHD.toFixed(1)} m</div><div class="zone-st" style="color:var(--green)">SICHER</div></div>`,
   ].join('');
+
   $('nh_log').innerHTML=`<div class="ml-f">NOHD = (√(4P/(π×E_EGW))×1000 − d₀) / φ</div>
 <div class="ml-r"><span class="ml-k">E_EGW(0,25 s)</span><span class="ml-v">${He2.toFixed(4)}/0,25 = ${Ee.toFixed(3)} W/m²</span></div>
 <div class="ml-r"><span class="ml-k">d_sicher</span><span class="ml-v">√(4×${P.toFixed(4)}/π×${Ee.toFixed(3)}) = ${dsm.toFixed(2)} mm</span></div>
@@ -912,7 +1262,9 @@ ${bino>1?`<div class="ml-r"><span class="ml-k">ENOHD = ${NOHD.toFixed(2)} × ${b
 
 // ── DAZZLE ──
 function calcDazzle(){
-  const P=+$('dz_p').value/1000,div=+$('dz_div').value||1,d0=+$('dz_d0').value||4,freq=+$('dz_freq').value||50,diam=+$('dz_diam').value||6;
+  const P=+$('dz_p').value/1000,div0=+$('dz_div').value||1,d0=+$('dz_d0').value||4,freq=+$('dz_freq').value||50,diam=+$('dz_diam').value||6;
+  const diop=+$('dz_diop').value||0;
+  const div=Math.max(.05,div0-(d0/2)*diop);
   const v=Math.PI*diam*freq,tp=.007/v,N=Math.floor(.25*freq),He2=Hegw(.25);
   const Elim=He2/(N*tp);
   function rd(Et){if(Et<=0)return Infinity;const d=Math.sqrt(4*P/(Math.PI*Et))*1000;return Math.max(0,(d-d0)/div);}
@@ -939,13 +1291,367 @@ function calcDivMeas(){
   if(r2<=r1){alert('r₂ muss größer als r₁ sein.');return;}
   if(d2<=d1){alert('d₂ sollte größer als d₁ sein. Bitte Werte prüfen.');return;}
   const phi=(d2-d1)/(r2-r1),d0=d1-phi*r1;
-  $('dv_phi').textContent=phi.toFixed(3);$('dv_d0').textContent=d0>0?d0.toFixed(3):'—';
-  $('dv_log').innerHTML=`<div class="ml-f">φ = (d₂−d₁)/(r₂−r₁)</div>
+  $('dv_phi').textContent=phi.toFixed(3);
+  if(d0<0){
+    $('dv_d0').textContent='≈ 0';$('dv_d0').style.color='var(--amber)';
+    $('dv_log').innerHTML=`<div class="ml-f">φ = (d₂−d₁)/(r₂−r₁)</div>
+<div class="ml-r"><span class="ml-k">φ=(${d2}−${d1})/(${r2}−${r1})</span><span class="ml-v">${phi.toFixed(4)} mrad</span></div>
+<div class="ml-f">d₀ = d₁ − φ × r₁</div>
+<div class="ml-r"><span class="ml-k">d₀=${d1}−${phi.toFixed(4)}×${r1}</span><span class="ml-v">${d0.toFixed(3)} mm</span></div>
+<div class="ml-r"><span class="ml-k" style="color:var(--amber)">⚠ d₀ < 0 → Strahl hat Fokuspunkt vor r₁.</span><span class="ml-v" style="color:var(--amber)">Verwende d₀ ≈ 0 mm (konservativ)</span></div>`;
+  } else {
+    $('dv_d0').textContent=d0.toFixed(3);$('dv_d0').style.color='var(--blue)';
+    $('dv_log').innerHTML=`<div class="ml-f">φ = (d₂−d₁)/(r₂−r₁)</div>
 <div class="ml-r"><span class="ml-k">φ=(${d2}−${d1})/(${r2}−${r1})</span><span class="ml-v">${phi.toFixed(4)} mrad</span></div>
 <div class="ml-f">d₀ = d₁ − φ × r₁</div>
 <div class="ml-r"><span class="ml-k">d₀=${d1}−${phi.toFixed(4)}×${r1}</span><span class="ml-v">${d0.toFixed(3)} mm</span></div>`;
+  }
   $('dv_res').classList.remove('hidden');
   sessionStorage.setItem('div_res_html', $('dv_res').outerHTML);
+}
+
+// ── MOBILE MORE MENU ──
+function toggleMobileMore(){
+  const m=$('bnav-more-menu');m.classList.toggle('hidden');
+}
+function closeMobileMore(){$('bnav-more-menu').classList.add('hidden');}
+
+// ── QUICK-DIMM TABLE ──
+function calcQuickDim(){
+  const Ptot=+$('qd_p').value/1000,div0=+$('qd_div').value||1,d0=+$('qd_d0').value||4;
+  const diop=+$('qd_diop').value||0,freq=+$('qd_freq').value||50,diam=+$('qd_diam').value||8;
+  const divE=Math.max(.05,div0-(d0/2)*diop);
+  const dists=$('qd_dists').value.split(',').map(s=>parseFloat(s.trim())).filter(n=>n>0&&!isNaN(n)).sort((a,b)=>a-b);
+  if(!dists.length){alert('Bitte mindestens einen Abstand eingeben.');return;}
+
+  let html='<thead><tr><th>Abstand</th><th>Max. P</th><th>Dimm</th><th>Maßg.</th><th>Auslastung</th></tr></thead><tbody>';
+  dists.forEach(dist=>{
+    const rFull=computeRmax(Ptot,divE,d0,dist,'scan',freq,diam);
+    let Pmax,dimPct;
+    if(rFull<=1){Pmax=Ptot;dimPct=100;}
+    else{
+      let lo=0,hi=Ptot;
+      for(let i=0;i<60;i++){const m=(lo+hi)/2;computeRmax(m,divE,d0,dist,'scan',freq,diam)>1?hi=m:lo=m;}
+      Pmax=(lo+hi)/2;dimPct=Ptot>0?Pmax/Ptot*100:0;
+    }
+    const pctUsed=rFull*100;
+    const cls=rFull<=1?'qdim-safe':rFull<=1.5?'qdim-warn':'qdim-danger';
+    const bind=computeBindingRule(Ptot,divE,d0,dist,'scan',freq,diam);
+    html+=`<tr>
+      <td>${dist.toFixed(1)} m</td>
+      <td class="${cls}">${(Pmax*1000).toFixed(0)} mW</td>
+      <td class="${cls}">${dimPct>=100?'100 %':dimPct.toFixed(1)+' %'}</td>
+      <td>R${bind}</td>
+      <td><span class="${cls}">${Math.min(pctUsed,999).toFixed(1)} %</span>
+        <div class="qdim-bar"><div class="qdim-bar-fill" style="width:${Math.min(100,pctUsed)}%;background:${rFull<=1?'var(--green)':rFull<=1.5?'var(--amber)':'var(--red)'}"></div></div>
+      </td>
+    </tr>`;
+  });
+  html+='</tbody>';
+  $('qd_table').innerHTML=html;
+  $('qd_res').classList.remove('hidden');
+  $('qd_res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function computeBindingRule(PW,divE,d0,dist,mode,freq,diam){
+  const dBeam=d0+dist*divE,dEff=Math.max(dBeam,7),A=Math.PI*Math.pow(dEff/2/1000,2),E=PW/A;
+  let tp,N;
+  if(mode==='scan'){const v=Math.PI*diam*freq;tp=dEff/1000/v;N=Math.floor(.25*freq);}
+  else{tp=.25;N=1;}
+  const H1=E*tp,r1=H1/Hegw(tp);
+  const r2=N*H1/Hegw(.25);
+  const DC=tp*freq,Em=E*DC,Ee2=Hegw(.25)/.25;
+  const r3=mode==='scan'?Em/Ee2:r2;
+  if(r1>=r2&&r1>=r3)return 1;if(r2>=r3)return 2;return 3;
+}
+
+// ── DMX → DIP SWITCH ──
+let dipSwitches=[];
+let dmxHistory=[];
+function initDIP(){
+  const board=$('dip-board');
+  board.innerHTML='<div class="dip-board-label">DIP SWITCH</div>';
+  dipSwitches=[];
+  for(let i=0;i<9;i++){
+    const col=document.createElement('div');col.className='dip-col';
+    const sw=document.createElement('div');sw.className='dip-sw';
+    sw.dataset.bit=i;
+    sw.addEventListener('click',function(){
+      this.classList.toggle('on');
+      let addr=0;
+      document.querySelectorAll('.dip-sw').forEach(s=>{if(s.classList.contains('on'))addr+=1<<(+s.dataset.bit);});
+      $('dmx_addr').value=addr||0;
+      updateDIPDisplay(addr);
+    });
+    const lbl=document.createElement('div');lbl.className='dip-lbl';lbl.textContent=(i+1);
+    const val=document.createElement('div');val.className='dip-val';val.textContent=(1<<i);
+    col.appendChild(sw);col.appendChild(lbl);col.appendChild(val);
+    board.appendChild(col);
+    dipSwitches.push(sw);
+  }
+  const qc=$('dmx-quick');
+  [1,15,29,43,57,100,128,200,256,300,400,512].forEach(a=>{
+    const b=document.createElement('button');b.className='dmx-chip';b.textContent=a;
+    b.onclick=()=>{$('dmx_addr').value=a;updateDIP();};
+    qc.appendChild(b);
+  });
+  updateDIP();
+}
+
+function updateDIP(){
+  const raw=+$('dmx_addr').value;
+  const addr=Math.max(0,Math.min(512,Math.round(raw)||0));
+  updateDIPDisplay(addr);
+  dipSwitches.forEach((sw,i)=>{sw.classList.toggle('on',!!(addr&(1<<i)));});
+}
+
+function updateDIPDisplay(addr){
+  $('dmx_bin').textContent=addr.toString(2).padStart(9,'0');
+}
+
+function dmxNext(){
+  const step=Math.max(1,+$('dmx_step').value||14);
+  const cur=+$('dmx_addr').value||1;
+  const next=Math.min(512,cur+step);
+  dmxHistory.push(cur);
+  $('dmx_addr').value=next;
+  updateDIP();
+  renderDmxHistory();
+}
+function dmxPrev(){
+  if(dmxHistory.length){
+    $('dmx_addr').value=dmxHistory.pop();
+    updateDIP();
+    renderDmxHistory();
+  }
+}
+function renderDmxHistory(){
+  const el=$('dmx_history');
+  if(!dmxHistory.length){el.innerHTML='<span style="color:var(--t3)">Noch keine Adressen durchgegangen.</span>';return;}
+  const step=+$('dmx_step').value||14;
+  const cur=+$('dmx_addr').value||1;
+  const all=[...dmxHistory,cur];
+  el.innerHTML=all.map((a,i)=>{
+    const end=a+step-1;
+    const isCur=i===all.length-1;
+    return `<div style="padding:3px 0;${isCur?'color:var(--green);font-weight:500':''}">Gerät ${i+1}: Adr. ${a} (${a}–${Math.min(512,end)}) · DIP: ${a.toString(2).padStart(9,'0')}</div>`;
+  }).join('');
+}
+
+// ── AUDIENCE SCANNING ──
+function calcAudience(){
+  const mount=+$('as_mount').value,head=+$('as_head').value,dist=+$('as_dist').value;
+  const P=+$('as_p').value/1000,div=+$('as_div').value||1,d0=+$('as_d0').value||4;
+  const freq=+$('as_freq').value||50,diam=+$('as_diam').value||6;
+  const clearance=mount-head;
+  const angleMax=clearance>0?Math.atan(clearance/dist)*180/Math.PI:0;
+  const rmax=computeRmax(P,div,d0,dist,'scan',freq,diam);
+  const safe=clearance>=0.7&&rmax<=1;
+
+  const sb=$('as_sbar'),sl=$('as_slabel'),ss=$('as_ssub');
+  if(safe){sb.className='sbar safe';sl.className='sbar-lbl safe';sl.textContent='✓ Setup sicher';ss.textContent=`Freiraum ${clearance.toFixed(1)}m · MZB ${(rmax*100).toFixed(1)}%`;}
+  else{sb.className='sbar danger';sl.className='sbar-lbl danger';sl.textContent='✗ Nicht sicher';ss.textContent=clearance<0.7?`Freiraum nur ${clearance.toFixed(1)}m (min. 0,7m empfohlen)`:`MZB überschritten (${(rmax*100).toFixed(1)}%)`;}
+
+  $('as_clear').textContent=clearance.toFixed(2);
+  $('as_clear').style.color=clearance>=0.7?'var(--green)':'var(--red)';
+  $('as_angle').textContent=angleMax.toFixed(1);
+  $('as_mzb').textContent=(rmax*100).toFixed(1)+' %';
+  $('as_mzb').style.color=rmax<=1?'var(--green)':'var(--red)';
+
+  // Draw side-view SVG
+  const svg=$('as_svg');
+  const sc=400/(dist+2),lx=40,fx=lx+dist*sc;
+  const laserY=210-mount*sc*5,headY=210-head*sc*5;
+  const groundY=210;
+  svg.innerHTML=`
+    <line x1="${lx}" y1="${groundY}" x2="${fx+30}" y2="${groundY}" stroke="#333" stroke-width="1"/>
+    <rect x="${lx-5}" y="${laserY-8}" width="30" height="16" rx="3" fill="#191919" stroke="#2a2a2a"/>
+    <text x="${lx+10}" y="${laserY}" font-size="6" fill="#555" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">LASER</text>
+    <text x="${lx+10}" y="${groundY+12}" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">${mount.toFixed(1)}m</text>
+    <line x1="${lx+25}" y1="${laserY}" x2="${fx}" y2="${headY}" stroke="${safe?'#4ade80':'#ef4444'}" stroke-width="1.5" stroke-dasharray="4,3" opacity=".6"/>
+    <line x1="${lx+25}" y1="${laserY}" x2="${fx}" y2="${laserY}" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2,4" opacity=".3"/>
+    <line x1="${fx}" y1="${groundY}" x2="${fx}" y2="${headY-15}" stroke="#888" stroke-width="1" stroke-dasharray="2,2" opacity=".3"/>
+    <circle cx="${fx}" cy="${headY-10}" r="6" fill="none" stroke="#888" stroke-width="1"/>
+    <line x1="${fx}" y1="${headY-4}" x2="${fx}" y2="${groundY}" stroke="#888" stroke-width="1.5"/>
+    <text x="${fx}" y="${groundY+12}" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">${dist.toFixed(0)}m</text>
+    <text x="${fx+14}" y="${headY}" font-size="6" fill="#888" text-anchor="start" font-family="sans-serif">${head.toFixed(1)}m</text>
+    ${clearance>0?`<line x1="${fx-12}" y1="${laserY}" x2="${fx-12}" y2="${headY}" stroke="${clearance>=0.7?'#4ade80':'#ef4444'}" stroke-width="2" opacity=".5"/>
+    <text x="${fx-16}" y="${(laserY+headY)/2}" font-size="7" fill="${clearance>=0.7?'#4ade80':'#ef4444'}" text-anchor="end" font-family="sans-serif">${clearance.toFixed(1)}m</text>`:''}
+    <text x="${(lx+fx)/2}" y="${laserY-14}" font-size="7" fill="${safe?'#4ade80':'#ef4444'}" text-anchor="middle" font-family="sans-serif">${angleMax.toFixed(1)}° max</text>`;
+
+  $('as_log').innerHTML=`<div class="ml-r"><span class="ml-k">Montagehöhe</span><span class="ml-v">${mount.toFixed(1)} m</span></div>
+<div class="ml-r"><span class="ml-k">Kopfhöhe Publikum</span><span class="ml-v">${head.toFixed(1)} m</span></div>
+<div class="ml-r"><span class="ml-k">Freiraum Δh</span><span class="ml-v">${clearance.toFixed(2)} m ${clearance>=0.7?'✓':'⚠ < 0,7 m'}</span></div>
+<div class="ml-f">α_max = arctan(Δh / r)</div>
+<div class="ml-r"><span class="ml-k">Max. Neigung</span><span class="ml-v">arctan(${clearance.toFixed(2)}/${dist}) = ${angleMax.toFixed(2)}°</span></div>
+<div class="ml-r"><span class="ml-k">MZB-Auslastung @ Kopfhöhe</span><span class="ml-v ${rmax<=1?'ml-ok':'ml-bad'}">${(rmax*100).toFixed(1)} % ${rmax<=1?'✓':'✗'}</span></div>`;
+  $('as_res').classList.remove('hidden');
+  $('as_res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── STROMVERBRAUCH ──
+let pwrCount=0;
+function addPwrDevice(name,watt,peak){
+  const container=$('pwr-devices');
+  const id=pwrCount++;
+  const pk=peak||1;
+  const row=document.createElement('div');row.className='pwr-row';row.dataset.pwr=id;
+  row.innerHTML=`<div class="pwr-name"><input type="text" value="${name}" placeholder="Gerätename"></div>
+    <div class="pwr-w"><input type="number" value="${watt}" min="0" step="10"></div>
+    <div class="pwr-qty"><input type="number" value="1" min="1" step="1"></div>
+    <div class="pwr-pk"><input type="number" value="${pk}" min="1" max="10" step="0.5"></div>
+    <button class="pwr-del" onclick="this.closest('.pwr-row').remove()">✕</button>`;
+  container.appendChild(row);
+}
+function calcPower(){
+  const rows=[...document.querySelectorAll('.pwr-row')];
+  if(!rows.length){alert('Füge zuerst Geräte hinzu.');return;}
+  let total=0,peakTotal=0;
+  rows.forEach(r=>{
+    const w=+(r.querySelector('.pwr-w input').value)||0;
+    const q=+(r.querySelector('.pwr-qty input').value)||1;
+    const pk=+(r.querySelector('.pwr-pk input').value)||1;
+    total+=w*q;
+    peakTotal+=w*q*pk;
+  });
+  const V=+$('pwr_v').value||230;
+  const phVal=$('pwr_ph').value;
+  const phases=phVal==='3-32'?3:(+phVal||1);
+  const fuse=phVal==='3-32'?32:(+$('pwr_fuse').value||16);
+  if(phVal==='3-32')$('pwr_fuse').value=32;
+  const amps=total/(V*phases);
+  const peakAmps=peakTotal/(V*phases);
+  const safe=amps<=fuse*0.8;
+  const peakSafe=peakAmps<=fuse;
+
+  $('pwr_total').textContent=total.toLocaleString('de-DE');
+  $('pwr_amps').textContent=amps.toFixed(1);
+  $('pwr_amps').style.color=safe?'var(--green)':amps<=fuse?'var(--amber)':'var(--red)';
+  $('pwr_peak').textContent=peakTotal.toLocaleString('de-DE');
+  $('pwr_peak_a').textContent=peakAmps.toFixed(1);
+  $('pwr_peak_a').style.color=peakSafe?'var(--amber)':'var(--red)';
+
+  const phLabel=phases===3?'3-phasig':'1-phasig';
+  const sb=$('pwr_sbar'),sl=$('pwr_slabel'),ss=$('pwr_ssub');
+  sl.style.color='';
+  if(safe&&peakSafe){
+    sb.className='sbar safe';sl.className='sbar-lbl safe';
+    sl.textContent='✓ Absicherung ausreichend';
+    ss.textContent=`${amps.toFixed(1)}A Dauer / ${peakAmps.toFixed(1)}A Peak von ${fuse}A · ${phLabel}`;
+  }else if(amps<=fuse&&!peakSafe){
+    sb.className='sbar danger';sl.className='sbar-lbl danger';
+    sl.textContent='⚠ Dauerstrom OK, Peak kritisch';
+    sl.style.color='var(--amber)';
+    ss.textContent=`Peak ${peakAmps.toFixed(1)}A > ${fuse}A · Sicherung kann beim Einschalten auslösen`;
+  }else if(amps<=fuse){
+    sb.className='sbar safe';sl.className='sbar-lbl safe';
+    sl.textContent='⚠ Knapp – kaum Reserve';
+    sl.style.color='var(--amber)';
+    ss.textContent=`${amps.toFixed(1)}A von ${fuse}A (${(amps/fuse*100).toFixed(0)}%) · > 80% Auslastung`;
+  }else{
+    sb.className='sbar danger';sl.className='sbar-lbl danger';
+    sl.textContent='✗ Absicherung überlastet';
+    ss.textContent=`${amps.toFixed(1)}A > ${fuse}A · Stärkere Sicherung oder Phasenverteilung nötig`;
+  }
+
+  let hint='';
+  if(!peakSafe) hint+='Geräte nicht gleichzeitig einschalten – Hazer und Moving Heads nacheinander starten. ';
+  if(amps>fuse*0.7&&phases===1) hint+='Bei hoher Last auf einer Phase: 3-Phasen-CEE verwenden und Geräte auf Phasen verteilen. ';
+  if(!hint) hint='Belastung im grünen Bereich. Achte darauf, Geräte mit hohem Einschaltstrom (Hazer, MH) nicht gleichzeitig zu starten.';
+  $('pwr_hint').textContent=hint;
+  $('pwr_res').classList.remove('hidden');
+}
+
+// ── GERÄTE-DATENBANK ──
+function getDevices(){try{return JSON.parse(localStorage.getItem('laser_devices')||'[]');}catch{return[];}}
+function putDevices(arr){localStorage.setItem('laser_devices',JSON.stringify(arr));}
+
+function saveDevice(){
+  const name=$('dev_name').value.trim();
+  if(!name){alert('Bitte Gerätename eingeben.');return;}
+  const dev={
+    id:Date.now(),name,
+    p:+$('dev_p').value||0,w:+$('dev_w').value||0,
+    div:+$('dev_div').value||1,d0:+$('dev_d0').value||4,
+    pr:+$('dev_pr').value||0,pg:+$('dev_pg').value||0,pb:+$('dev_pb').value||0,
+    ch:+$('dev_ch').value||14
+  };
+  const devs=getDevices();devs.unshift(dev);putDevices(devs);
+  renderDevices();$('dev_name').value='';
+  alert('✓ Gerät gespeichert!');
+}
+
+function renderDevices(){
+  const devs=getDevices();
+  const list=$('dev-list');
+  if(!devs.length){list.innerHTML='<div class="empty-state"><div>📦</div><p>Noch keine Geräte gespeichert.</p></div>';return;}
+  list.innerHTML=devs.map((d,i)=>`<div class="dev-item">
+    <div class="dev-item-info">
+      <div class="dev-item-title">${d.name}</div>
+      <div class="dev-item-sub">${d.p} mW · φ ${d.div} mrad · R${d.pr}/G${d.pg}/B${d.pb} · ${d.ch}ch · ${d.w}W</div>
+    </div>
+    <div class="dev-item-actions">
+      <button class="btn-icon" onclick="loadDevice(${i})" title="In MZB laden" style="font-size:.68rem;padding:4px 8px">→ MZB</button>
+      <button class="pwr-del" onclick="deleteDevice(${i})">✕</button>
+    </div>
+  </div>`).join('');
+}
+
+function loadDevice(idx){
+  const d=getDevices()[idx];if(!d)return;
+  $('m_pr').value=d.pr;$('m_pg').value=d.pg;$('m_pb').value=d.pb;
+  $('m_div').value=d.div;$('m_d0').value=d.d0;
+  $('m_ur').checked=$('m_ug').checked=$('m_ub').checked=true;
+  $('m_diop').value=0;$('m_fl').value='';
+  $('m_dim').value=100;$('m_dimn').value=100;
+  $('mzb_pre').value='custom';
+  liveUpdate();nav('mzb',null);
+  alert('✓ '+d.name+' in MZB-Rechner geladen.');
+}
+
+function deleteDevice(idx){
+  if(!confirm('Gerät löschen?'))return;
+  const devs=getDevices();devs.splice(idx,1);putDevices(devs);renderDevices();
+}
+
+// ── LSB-CHECKLISTE ──
+function updateChecklistCounter(){
+  const all=document.querySelectorAll('.cl-chk');
+  const checked=[...all].filter(c=>c.checked).length;
+  const el=$('cl_status');
+  if(el) el.textContent=`${checked} / ${all.length} Punkte abgehakt`;
+}
+document.addEventListener('change',e=>{if(e.target.classList.contains('cl-chk'))updateChecklistCounter();});
+
+function exportChecklist(){
+  const event=$('cl_event').value||'—';
+  const venue=$('cl_venue').value||'—';
+  const date=$('cl_date').value||new Date().toLocaleDateString('de-DE');
+  const lsb=$('cl_lsb').value||'—';
+  const notes=$('cl_notes').value||'Keine';
+  const sections=[
+    {title:'1. Technische Sicherheitsmaßnahmen',id:'cl-sec1'},
+    {title:'2. Konkrete Personengefährdung vermeiden',id:'cl-sec2'},
+    {title:'3. Sachbeschädigung und Folgeschäden vermeiden',id:'cl-sec3'},
+  ];
+  let text=`LASERSCHUTZ-CHECKLISTE SHOWLASER\nAngelehnt an BGV-B2 / DGUV Vorschrift 11, BGI 832\n${'='.repeat(60)}\n`;
+  text+=`Veranstaltung: ${event}\nOrt: ${venue}\nDatum: ${date}\nLSB: ${lsb}\n\n`;
+  sections.forEach(sec=>{
+    text+=`${sec.title}\n${'-'.repeat(40)}\n`;
+    const items=$(sec.id).querySelectorAll('.cl-item');
+    items.forEach(item=>{
+      const chk=item.querySelector('.chk').checked?'[✓]':'[ ]';
+      const txt=item.textContent.trim();
+      text+=`${chk} ${txt}\n`;
+    });
+    text+='\n';
+  });
+  text+=`Anmerkungen:\n${notes}\n\n${'='.repeat(60)}\nUnterschrift LSB: ________________  Ort, Datum: ________________\n`;
+
+  const a=document.createElement('a');
+  a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);
+  a.download=`Laserschutz_Checkliste_${event.replace(/[^a-zA-Z0-9]/g,'_')}_${date}.txt`;
+  a.click();
 }
 
 // ── SAVE / LOAD (localStorage) ──
@@ -1050,7 +1756,7 @@ Abstand Publikum r:        ${r.dist} m
 ────────────────────────────────────────────────────────────────────────────────
 Strahldurchmesser @ ${r.dist} m:  d(r) = ${r.d0} + ${r.dist}×${r.divE.toFixed(3)} = ${r.dBeam.toFixed(3)} mm
 Berechnungsblende (max[d,7mm]):   ${r.dEff.toFixed(3)} mm
-Bestrahlungsfläche A:             ${r.A ? r.A.toExponential(4) : (Math.PI*Math.pow(r.dEff/2/1000,2)).toExponential(4)} m²
+Bestrahlungsfläche A:             ${r.A.toExponential(4)} m²
 Peak-Bestrahlungsstärke E:        ${r.E.toExponential(4)} W/m²
 
 ────────────────────────────────────────────────────────────────────────────────
@@ -1142,6 +1848,14 @@ function printExport(){
 document.querySelectorAll('.chk').forEach(c=>c.addEventListener('change',liveUpdate));
 updateBadge();
 liveUpdate();
+if(localStorage.getItem('disc_accepted')) $('disc').style.display='none';
+initDIP();
+renderDevices();
+updateChecklistCounter();
+addPwrDevice('Showlaser 4W',600,1.5);
+addPwrDevice('Moving Head Spot',550,3);
+renderDmxHistory();
+try{$('cl_date').value=new Date().toISOString().slice(0,10);}catch(e){}
 
 // Restore session results
 (function restoreSession(){
