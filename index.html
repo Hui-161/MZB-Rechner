@@ -349,7 +349,6 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
     <div class="nav-section">Werkzeuge</div>
     <button class="nav-item" onclick="nav('quickdim',this)"><span class="nav-icon">📊</span>Quick-Dimm-Tabelle</button>
     <button class="nav-item" onclick="nav('dmxdip',this)"><span class="nav-icon">🎚</span>DMX → DIP-Schalter</button>
-    <button class="nav-item" onclick="nav('audience',this)"><span class="nav-icon">👥</span>Audience Scanning</button>
     <button class="nav-item" onclick="nav('power',this)"><span class="nav-icon">🔌</span>Stromverbrauch</button>
 
     <div class="nav-section">Verwaltung</div>
@@ -749,44 +748,6 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
     </div>
     </div>
 
-    <!-- ══ AUDIENCE SCANNING ══ -->
-    <div class="page" id="pg-audience">
-    <div class="page-hd">Audience Scanning Planer</div>
-    <div class="page-sub">Berechnet die minimale Montagehöhe und den maximal zulässigen Scanwinkel für Audience-Scanning. Basis: TROS Laserstrahlung, Strahlaustrittshöhe ≥ 2,7 m über Kopfhöhe im Publikumsbereich.</div>
-    <div class="g2">
-      <div>
-        <div class="card"><div class="card-hd">Aufbau-Parameter</div><div class="card-body">
-          <div class="f"><label>Laser-Montagehöhe (m über Boden)</label><input type="number" id="as_mount" value="4.0" step="0.1" min="0.5"><div class="hint">Höhe der Traverse / Rigging-Punkt</div></div>
-          <div class="f"><label>Kopfhöhe Publikum (m)</label><input type="number" id="as_head" value="2.0" step="0.1" min="0.5"><div class="hint">Stehend ≈ 2,0 m · Sitzend ≈ 1,3 m</div></div>
-          <div class="f"><label>Entfernung Laser → Publikum (m)</label><input type="number" id="as_dist" value="8.0" step="0.5" min="0.5"></div>
-          <div class="divider"></div>
-          <div class="f"><label>Gesamtleistung P (mW)</label><input type="number" id="as_p" value="3500" min="1" step="50"></div>
-          <div class="g2" style="margin-top:0">
-            <div class="f"><label>Divergenz φ (mrad)</label><input type="number" id="as_div" value="1.0" step="0.1" min="0.05"></div>
-            <div class="f"><label>d₀ (mm)</label><input type="number" id="as_d0" value="4.0" step="0.1"></div>
-          </div>
-          <div class="g2" style="margin-top:0">
-            <div class="f"><label>Scan-Frequenz (Hz)</label><input type="number" id="as_freq" value="50" step="1" min="1"></div>
-            <div class="f"><label>Kreis-Ø (m)</label><input type="number" id="as_diam" value="6.0" step="0.5" min="0.1"></div>
-          </div>
-          <button class="btn-primary" onclick="calcAudience()">▶ Berechnen</button>
-        </div></div>
-      </div>
-      <div id="as_res" class="hidden">
-        <div id="as_sbar" class="sbar safe"><div><div id="as_slabel" class="sbar-lbl safe">—</div><div id="as_ssub" class="sbar-sub">—</div></div></div>
-        <div class="g3" style="margin-bottom:12px">
-          <div class="stat-cell"><div class="stat-lbl">Freiraum über Köpfen</div><div id="as_clear" class="bignum" style="color:var(--blue)">—</div><div class="bigunit">Meter</div></div>
-          <div class="stat-cell"><div class="stat-lbl">Max. Neigungswinkel</div><div id="as_angle" class="bignum" style="color:var(--amber)">—</div><div class="bigunit">Grad nach unten</div></div>
-          <div class="stat-cell"><div class="stat-lbl">MZB-Auslastung @ Kopfhöhe</div><div id="as_mzb" class="stat-val">—</div></div>
-        </div>
-        <div class="card"><div class="card-hd">Seitenansicht</div><div class="card-body" style="padding:0">
-          <svg id="as_svg" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:var(--bg);border-radius:5px;padding:8px"></svg>
-        </div></div>
-        <div class="card" style="margin-top:10px"><div class="card-hd">Rechenweg</div><div class="card-body" style="padding:0"><div class="ml" id="as_log"></div></div></div>
-      </div>
-    </div>
-    </div>
-
     <!-- ══ STROMVERBRAUCH ══ -->
     <div class="page" id="pg-power">
     <div class="page-hd">Stromverbrauchs-Rechner</div>
@@ -847,34 +808,51 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
     <!-- ══ GERÄTE-DATENBANK ══ -->
     <div class="page" id="pg-devices">
     <div class="page-hd">Geräte-Datenbank</div>
-    <div class="page-sub">Eigene Laser speichern für schnellen Zugriff in allen Rechnern.</div>
-    <div class="g2">
-      <div>
-        <div class="card"><div class="card-hd">Neues Gerät anlegen</div><div class="card-body">
-          <div class="f"><label>Gerätename</label><input type="text" id="dev_name" placeholder="z. B. DS-3000RGB MK5"></div>
-          <div class="g2" style="margin-top:0">
-            <div class="f"><label>Gesamtleistung (mW)</label><input type="number" id="dev_p" value="3500" min="1"></div>
-            <div class="f"><label>Stromverbrauch (W)</label><input type="number" id="dev_w" value="600" min="1"></div>
-          </div>
-          <div class="g2" style="margin-top:0">
-            <div class="f"><label>Divergenz φ (mrad)</label><input type="number" id="dev_div" value="1.0" step="0.1" min="0.05"></div>
-            <div class="f"><label>d₀ (mm)</label><input type="number" id="dev_d0" value="4.0" step="0.1"></div>
-          </div>
-          <div class="g3" style="margin-top:0">
-            <div class="f"><label>Rot (mW)</label><input type="number" id="dev_pr" value="1000"></div>
-            <div class="f"><label>Grün (mW)</label><input type="number" id="dev_pg" value="900"></div>
-            <div class="f"><label>Blau (mW)</label><input type="number" id="dev_pb" value="1600"></div>
-          </div>
-          <div class="f"><label>DMX-Kanäle</label><input type="number" id="dev_ch" value="14" min="1"></div>
-          <button class="btn-primary" onclick="saveDevice()">💾 Gerät speichern</button>
-        </div></div>
+    <div class="page-sub">Eigene Geräte speichern – Laser, Moving Heads, LED, Nebel usw. Daten bleiben auch bei Updates erhalten (localStorage).</div>
+
+    <div class="card" style="margin-bottom:12px"><div class="card-hd">Gespeicherte Geräte</div><div class="card-body">
+      <div id="dev-list"></div>
+      <button class="btn-primary" onclick="showDevForm()" style="margin-top:8px" id="dev-add-btn">+ Neues Gerät anlegen</button>
+    </div></div>
+
+    <div class="card hidden" id="dev-form-card"><div class="card-hd" id="dev-form-title">Neues Gerät</div><div class="card-body">
+      <div class="f"><label>Gerätename</label><input type="text" id="dev_name" placeholder="z. B. DS-3000RGB MK5"></div>
+      <div class="f"><label>Gerätetyp</label>
+        <select id="dev_type" onchange="toggleDevFields()">
+          <option value="laser">Showlaser</option>
+          <option value="mh">Moving Head</option>
+          <option value="led">LED-Scheinwerfer</option>
+          <option value="fog">Nebel / Hazer</option>
+          <option value="other">Sonstiges</option>
+        </select>
       </div>
-      <div>
-        <div class="card"><div class="card-hd">Gespeicherte Geräte</div><div class="card-body">
-          <div id="dev-list"></div>
-        </div></div>
+      <div class="g3" style="margin-top:0">
+        <div class="f"><label>Stromverbrauch (W)</label><input type="number" id="dev_w" value="600" min="0"></div>
+        <div class="f"><label>Peak-Faktor</label><input type="number" id="dev_peak" value="1.5" step="0.5" min="1" max="10"></div>
+        <div class="f"><label>DMX-Kanäle</label><input type="number" id="dev_ch" value="14" min="0"></div>
       </div>
-    </div>
+      <div id="dev-laser-fields">
+        <div class="divider"></div>
+        <div style="font-size:.65rem;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;font-weight:500">Laser-Parameter</div>
+        <div class="g2" style="margin-top:0">
+          <div class="f"><label>Gesamtleistung (mW)</label><input type="number" id="dev_p" value="3500" min="0"></div>
+          <div class="f"><label>Divergenz φ (mrad)</label><input type="number" id="dev_div" value="1.0" step="0.1" min="0.05"></div>
+        </div>
+        <div class="g2" style="margin-top:0">
+          <div class="f"><label>d₀ (mm)</label><input type="number" id="dev_d0" value="4.0" step="0.1"></div>
+          <div class="f"><label>&nbsp;</label></div>
+        </div>
+        <div class="g3" style="margin-top:0">
+          <div class="f"><label>Rot (mW)</label><input type="number" id="dev_pr" value="1000"></div>
+          <div class="f"><label>Grün (mW)</label><input type="number" id="dev_pg" value="900"></div>
+          <div class="f"><label>Blau (mW)</label><input type="number" id="dev_pb" value="1600"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn-primary" onclick="saveDevice()" style="flex:1">💾 Speichern</button>
+        <button class="btn-sec" onclick="hideDevForm()" style="flex:0;padding:10px 16px">Abbrechen</button>
+      </div>
+    </div></div>
     </div>
 
     <!-- ══ LSB-CHECKLISTE ══ -->
@@ -1000,14 +978,13 @@ body{font-family:var(--sans);background:var(--bg);color:var(--t1);min-height:100
     <button class="bnav-btn" id="bn-more" onclick="toggleMobileMore()"><span class="bnav-icon">⋯</span><span class="bnav-lbl">Mehr</span></button>
   </div>
   <div class="bnav-more hidden" id="bnav-more-menu">
-    <button class="bnav-btn" id="bn-divmeas" onclick="nav('divmeas',this,true);closeMobileMore()"><span class="bnav-icon">📐</span><span class="bnav-lbl">Divergenz</span></button>
-    <button class="bnav-btn" id="bn-dmxdip" onclick="nav('dmxdip',this,true);closeMobileMore()"><span class="bnav-icon">🎚</span><span class="bnav-lbl">DMX/DIP</span></button>
-    <button class="bnav-btn" id="bn-audience" onclick="nav('audience',this,true);closeMobileMore()"><span class="bnav-icon">👥</span><span class="bnav-lbl">Audience</span></button>
-    <button class="bnav-btn" id="bn-power" onclick="nav('power',this,true);closeMobileMore()"><span class="bnav-icon">🔌</span><span class="bnav-lbl">Strom</span></button>
-    <button class="bnav-btn" id="bn-devices" onclick="nav('devices',this,true);closeMobileMore()"><span class="bnav-icon">📦</span><span class="bnav-lbl">Geräte</span></button>
-    <button class="bnav-btn" id="bn-saved" onclick="nav('saved',this,true);closeMobileMore()"><span class="bnav-icon">💾</span><span class="bnav-lbl">Saves</span></button>
-    <button class="bnav-btn" id="bn-checklist" onclick="nav('checklist',this,true);closeMobileMore()"><span class="bnav-icon">✅</span><span class="bnav-lbl">Check</span></button>
-    <button class="bnav-btn" id="bn-info" onclick="nav('info',this,true);closeMobileMore()"><span class="bnav-icon">📚</span><span class="bnav-lbl">Info</span></button>
+    <button class="bnav-btn" id="bn-divmeas" onclick="nav('divmeas',this,true)"><span class="bnav-icon">📐</span><span class="bnav-lbl">Divergenz</span></button>
+    <button class="bnav-btn" id="bn-dmxdip" onclick="nav('dmxdip',this,true)"><span class="bnav-icon">🎚</span><span class="bnav-lbl">DMX/DIP</span></button>
+    <button class="bnav-btn" id="bn-power" onclick="nav('power',this,true)"><span class="bnav-icon">🔌</span><span class="bnav-lbl">Strom</span></button>
+    <button class="bnav-btn" id="bn-devices" onclick="nav('devices',this,true)"><span class="bnav-icon">📦</span><span class="bnav-lbl">Geräte</span></button>
+    <button class="bnav-btn" id="bn-saved" onclick="nav('saved',this,true)"><span class="bnav-icon">💾</span><span class="bnav-lbl">Saves</span></button>
+    <button class="bnav-btn" id="bn-checklist" onclick="nav('checklist',this,true)"><span class="bnav-icon">✅</span><span class="bnav-lbl">Check</span></button>
+    <button class="bnav-btn" id="bn-info" onclick="nav('info',this,true)"><span class="bnav-icon">📚</span><span class="bnav-lbl">Info</span></button>
   </div>
 </nav>
 
@@ -1312,9 +1289,8 @@ function calcDivMeas(){
 
 // ── MOBILE MORE MENU ──
 function toggleMobileMore(){
-  const m=$('bnav-more-menu');m.classList.toggle('hidden');
+  $('bnav-more-menu').classList.toggle('hidden');
 }
-function closeMobileMore(){$('bnav-more-menu').classList.add('hidden');}
 
 // ── QUICK-DIMM TABLE ──
 function calcQuickDim(){
@@ -1419,11 +1395,13 @@ function dmxNext(){
   renderDmxHistory();
 }
 function dmxPrev(){
-  if(dmxHistory.length){
-    $('dmx_addr').value=dmxHistory.pop();
-    updateDIP();
-    renderDmxHistory();
-  }
+  const step=Math.max(1,+$('dmx_step').value||14);
+  const cur=+$('dmx_addr').value||1;
+  const prev=Math.max(1,cur-step);
+  if(dmxHistory.length) dmxHistory.pop();
+  $('dmx_addr').value=prev;
+  updateDIP();
+  renderDmxHistory();
 }
 function renderDmxHistory(){
   const el=$('dmx_history');
@@ -1436,57 +1414,6 @@ function renderDmxHistory(){
     const isCur=i===all.length-1;
     return `<div style="padding:3px 0;${isCur?'color:var(--green);font-weight:500':''}">Gerät ${i+1}: Adr. ${a} (${a}–${Math.min(512,end)}) · DIP: ${a.toString(2).padStart(9,'0')}</div>`;
   }).join('');
-}
-
-// ── AUDIENCE SCANNING ──
-function calcAudience(){
-  const mount=+$('as_mount').value,head=+$('as_head').value,dist=+$('as_dist').value;
-  const P=+$('as_p').value/1000,div=+$('as_div').value||1,d0=+$('as_d0').value||4;
-  const freq=+$('as_freq').value||50,diam=+$('as_diam').value||6;
-  const clearance=mount-head;
-  const angleMax=clearance>0?Math.atan(clearance/dist)*180/Math.PI:0;
-  const rmax=computeRmax(P,div,d0,dist,'scan',freq,diam);
-  const safe=clearance>=0.7&&rmax<=1;
-
-  const sb=$('as_sbar'),sl=$('as_slabel'),ss=$('as_ssub');
-  if(safe){sb.className='sbar safe';sl.className='sbar-lbl safe';sl.textContent='✓ Setup sicher';ss.textContent=`Freiraum ${clearance.toFixed(1)}m · MZB ${(rmax*100).toFixed(1)}%`;}
-  else{sb.className='sbar danger';sl.className='sbar-lbl danger';sl.textContent='✗ Nicht sicher';ss.textContent=clearance<0.7?`Freiraum nur ${clearance.toFixed(1)}m (min. 0,7m empfohlen)`:`MZB überschritten (${(rmax*100).toFixed(1)}%)`;}
-
-  $('as_clear').textContent=clearance.toFixed(2);
-  $('as_clear').style.color=clearance>=0.7?'var(--green)':'var(--red)';
-  $('as_angle').textContent=angleMax.toFixed(1);
-  $('as_mzb').textContent=(rmax*100).toFixed(1)+' %';
-  $('as_mzb').style.color=rmax<=1?'var(--green)':'var(--red)';
-
-  // Draw side-view SVG
-  const svg=$('as_svg');
-  const sc=400/(dist+2),lx=40,fx=lx+dist*sc;
-  const laserY=210-mount*sc*5,headY=210-head*sc*5;
-  const groundY=210;
-  svg.innerHTML=`
-    <line x1="${lx}" y1="${groundY}" x2="${fx+30}" y2="${groundY}" stroke="#333" stroke-width="1"/>
-    <rect x="${lx-5}" y="${laserY-8}" width="30" height="16" rx="3" fill="#191919" stroke="#2a2a2a"/>
-    <text x="${lx+10}" y="${laserY}" font-size="6" fill="#555" text-anchor="middle" dominant-baseline="central" font-family="sans-serif">LASER</text>
-    <text x="${lx+10}" y="${groundY+12}" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">${mount.toFixed(1)}m</text>
-    <line x1="${lx+25}" y1="${laserY}" x2="${fx}" y2="${headY}" stroke="${safe?'#4ade80':'#ef4444'}" stroke-width="1.5" stroke-dasharray="4,3" opacity=".6"/>
-    <line x1="${lx+25}" y1="${laserY}" x2="${fx}" y2="${laserY}" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2,4" opacity=".3"/>
-    <line x1="${fx}" y1="${groundY}" x2="${fx}" y2="${headY-15}" stroke="#888" stroke-width="1" stroke-dasharray="2,2" opacity=".3"/>
-    <circle cx="${fx}" cy="${headY-10}" r="6" fill="none" stroke="#888" stroke-width="1"/>
-    <line x1="${fx}" y1="${headY-4}" x2="${fx}" y2="${groundY}" stroke="#888" stroke-width="1.5"/>
-    <text x="${fx}" y="${groundY+12}" font-size="7" fill="#555" text-anchor="middle" font-family="sans-serif">${dist.toFixed(0)}m</text>
-    <text x="${fx+14}" y="${headY}" font-size="6" fill="#888" text-anchor="start" font-family="sans-serif">${head.toFixed(1)}m</text>
-    ${clearance>0?`<line x1="${fx-12}" y1="${laserY}" x2="${fx-12}" y2="${headY}" stroke="${clearance>=0.7?'#4ade80':'#ef4444'}" stroke-width="2" opacity=".5"/>
-    <text x="${fx-16}" y="${(laserY+headY)/2}" font-size="7" fill="${clearance>=0.7?'#4ade80':'#ef4444'}" text-anchor="end" font-family="sans-serif">${clearance.toFixed(1)}m</text>`:''}
-    <text x="${(lx+fx)/2}" y="${laserY-14}" font-size="7" fill="${safe?'#4ade80':'#ef4444'}" text-anchor="middle" font-family="sans-serif">${angleMax.toFixed(1)}° max</text>`;
-
-  $('as_log').innerHTML=`<div class="ml-r"><span class="ml-k">Montagehöhe</span><span class="ml-v">${mount.toFixed(1)} m</span></div>
-<div class="ml-r"><span class="ml-k">Kopfhöhe Publikum</span><span class="ml-v">${head.toFixed(1)} m</span></div>
-<div class="ml-r"><span class="ml-k">Freiraum Δh</span><span class="ml-v">${clearance.toFixed(2)} m ${clearance>=0.7?'✓':'⚠ < 0,7 m'}</span></div>
-<div class="ml-f">α_max = arctan(Δh / r)</div>
-<div class="ml-r"><span class="ml-k">Max. Neigung</span><span class="ml-v">arctan(${clearance.toFixed(2)}/${dist}) = ${angleMax.toFixed(2)}°</span></div>
-<div class="ml-r"><span class="ml-k">MZB-Auslastung @ Kopfhöhe</span><span class="ml-v ${rmax<=1?'ml-ok':'ml-bad'}">${(rmax*100).toFixed(1)} % ${rmax<=1?'✓':'✗'}</span></div>`;
-  $('as_res').classList.remove('hidden');
-  $('as_res').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 // ── STROMVERBRAUCH ──
@@ -1565,40 +1492,106 @@ function calcPower(){
 // ── GERÄTE-DATENBANK ──
 function getDevices(){try{return JSON.parse(localStorage.getItem('laser_devices')||'[]');}catch{return[];}}
 function putDevices(arr){localStorage.setItem('laser_devices',JSON.stringify(arr));}
+let devEditIdx=-1;
+
+const DEV_TYPES={laser:'Showlaser',mh:'Moving Head',led:'LED-Scheinwerfer',fog:'Nebel / Hazer',other:'Sonstiges'};
+const DEV_ICONS={laser:'🔴',mh:'🔦',led:'💡',fog:'🌫',other:'⚙'};
+const DEV_PEAKS={laser:1.5,mh:3,led:1.2,fog:5,other:1};
+
+function toggleDevFields(){
+  const isLaser=$('dev_type').value==='laser';
+  $('dev-laser-fields').style.display=isLaser?'block':'none';
+  if(!isLaser){$('dev_peak').value=DEV_PEAKS[$('dev_type').value]||1;}
+  else{$('dev_peak').value=1.5;}
+}
+
+function showDevForm(editIdx){
+  devEditIdx=editIdx===undefined?-1:editIdx;
+  const card=$('dev-form-card');
+  card.classList.remove('hidden');
+  $('dev-add-btn').classList.add('hidden');
+  if(devEditIdx>=0){
+    const d=getDevices()[devEditIdx];
+    $('dev-form-title').textContent='Gerät bearbeiten';
+    $('dev_name').value=d.name;$('dev_type').value=d.type||'laser';
+    $('dev_w').value=d.w||0;$('dev_peak').value=d.peak||1;$('dev_ch').value=d.ch||0;
+    $('dev_p').value=d.p||0;$('dev_div').value=d.div||1;$('dev_d0').value=d.d0||4;
+    $('dev_pr').value=d.pr||0;$('dev_pg').value=d.pg||0;$('dev_pb').value=d.pb||0;
+  }else{
+    $('dev-form-title').textContent='Neues Gerät';
+    $('dev_name').value='';$('dev_type').value='laser';
+    $('dev_w').value=600;$('dev_peak').value=1.5;$('dev_ch').value=14;
+    $('dev_p').value=3500;$('dev_div').value=1.0;$('dev_d0').value=4.0;
+    $('dev_pr').value=1000;$('dev_pg').value=900;$('dev_pb').value=1600;
+  }
+  toggleDevFields();
+  card.scrollIntoView({behavior:'smooth'});
+}
+
+function hideDevForm(){
+  $('dev-form-card').classList.add('hidden');
+  $('dev-add-btn').classList.remove('hidden');
+  devEditIdx=-1;
+}
 
 function saveDevice(){
   const name=$('dev_name').value.trim();
   if(!name){alert('Bitte Gerätename eingeben.');return;}
+  const type=$('dev_type').value;
+  const isLaser=type==='laser';
   const dev={
-    id:Date.now(),name,
-    p:+$('dev_p').value||0,w:+$('dev_w').value||0,
-    div:+$('dev_div').value||1,d0:+$('dev_d0').value||4,
-    pr:+$('dev_pr').value||0,pg:+$('dev_pg').value||0,pb:+$('dev_pb').value||0,
-    ch:+$('dev_ch').value||14
+    id:devEditIdx>=0?getDevices()[devEditIdx].id:Date.now(),
+    name,type,
+    w:+$('dev_w').value||0,peak:+$('dev_peak').value||1,ch:+$('dev_ch').value||0,
+    p:isLaser?(+$('dev_p').value||0):0,
+    div:isLaser?(+$('dev_div').value||1):0,
+    d0:isLaser?(+$('dev_d0').value||4):0,
+    pr:isLaser?(+$('dev_pr').value||0):0,
+    pg:isLaser?(+$('dev_pg').value||0):0,
+    pb:isLaser?(+$('dev_pb').value||0):0,
   };
-  const devs=getDevices();devs.unshift(dev);putDevices(devs);
-  renderDevices();$('dev_name').value='';
-  alert('✓ Gerät gespeichert!');
+  const devs=getDevices();
+  if(devEditIdx>=0){devs[devEditIdx]=dev;}
+  else{devs.unshift(dev);}
+  putDevices(devs);renderDevices();hideDevForm();
 }
 
 function renderDevices(){
   const devs=getDevices();
   const list=$('dev-list');
-  if(!devs.length){list.innerHTML='<div class="empty-state"><div>📦</div><p>Noch keine Geräte gespeichert.</p></div>';return;}
-  list.innerHTML=devs.map((d,i)=>`<div class="dev-item">
-    <div class="dev-item-info">
-      <div class="dev-item-title">${d.name}</div>
-      <div class="dev-item-sub">${d.p} mW · φ ${d.div} mrad · R${d.pr}/G${d.pg}/B${d.pb} · ${d.ch}ch · ${d.w}W</div>
-    </div>
-    <div class="dev-item-actions">
-      <button class="btn-icon" onclick="loadDevice(${i})" title="In MZB laden" style="font-size:.68rem;padding:4px 8px">→ MZB</button>
-      <button class="pwr-del" onclick="deleteDevice(${i})">✕</button>
-    </div>
-  </div>`).join('');
+  if(!devs.length){list.innerHTML='<div class="empty-state"><div>📦</div><p>Noch keine Geräte gespeichert.<br>Klicke auf + um dein erstes Gerät anzulegen.</p></div>';return;}
+  list.innerHTML=devs.map((d,i)=>{
+    const icon=DEV_ICONS[d.type]||'⚙';
+    const typeName=DEV_TYPES[d.type]||'Sonstiges';
+    const isLaser=d.type==='laser';
+    const sub=isLaser
+      ?`${d.p}mW · φ${d.div} · R${d.pr}/G${d.pg}/B${d.pb} · ${d.w}W · ${d.ch}ch`
+      :`${typeName} · ${d.w}W · Peak ×${d.peak||1} · ${d.ch}ch`;
+    return `<div class="dev-item">
+      <span style="font-size:1.1rem;flex-shrink:0">${icon}</span>
+      <div class="dev-item-info">
+        <div class="dev-item-title">${d.name}</div>
+        <div class="dev-item-sub">${sub}</div>
+      </div>
+      <div class="dev-item-actions">
+        ${isLaser?`<button class="btn-icon" onclick="loadDevToMZB(${i})" title="→ MZB" style="font-size:.62rem;padding:3px 6px">→MZB</button>`:''}
+        <button class="btn-icon" onclick="loadDevToPwr(${i})" title="→ Strom" style="font-size:.62rem;padding:3px 6px">→⚡</button>
+        <button class="btn-icon" onclick="showDevMenu(${i})" title="Aktionen" style="font-size:.72rem;padding:3px 6px">⚙</button>
+      </div>
+    </div>`;
+  }).join('');
 }
 
-function loadDevice(idx){
-  const d=getDevices()[idx];if(!d)return;
+function showDevMenu(idx){
+  const d=getDevices()[idx];
+  const action=prompt(`${d.name}\n\n1 = Bearbeiten\n2 = Kopieren\n3 = Löschen\n\nNummer eingeben:`);
+  if(action==='1')showDevForm(idx);
+  else if(action==='2'){const devs=getDevices();const copy={...d,id:Date.now(),name:d.name+' (Kopie)'};devs.splice(idx+1,0,copy);putDevices(devs);renderDevices();}
+  else if(action==='3'){if(confirm('Gerät "'+d.name+'" löschen?')){const devs=getDevices();devs.splice(idx,1);putDevices(devs);renderDevices();}}
+}
+
+function loadDevToMZB(idx){
+  const d=getDevices()[idx];if(!d||d.type!=='laser')return;
   $('m_pr').value=d.pr;$('m_pg').value=d.pg;$('m_pb').value=d.pb;
   $('m_div').value=d.div;$('m_d0').value=d.d0;
   $('m_ur').checked=$('m_ug').checked=$('m_ub').checked=true;
@@ -1606,7 +1599,12 @@ function loadDevice(idx){
   $('m_dim').value=100;$('m_dimn').value=100;
   $('mzb_pre').value='custom';
   liveUpdate();nav('mzb',null);
-  alert('✓ '+d.name+' in MZB-Rechner geladen.');
+}
+
+function loadDevToPwr(idx){
+  const d=getDevices()[idx];if(!d)return;
+  addPwrDevice(d.name,d.w||100,d.peak||1);
+  nav('power',null);
 }
 
 function deleteDevice(idx){
